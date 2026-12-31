@@ -71,6 +71,8 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .actions .btn{flex:0 1 auto;width:auto}
 .error{margin:6px 0 0;color:var(--red)}
+.text-btn{display:block;margin-top:8px;min-height:44px;padding:0 2px;border:0;background:none;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.text-btn:focus-visible{outline:2px dashed var(--ink);outline-offset:2px}
 .empty{margin:0;color:var(--cream);text-shadow:1px 1px 0 var(--ink);font-family:'Galmuri11',sans-serif;font-size:12px;line-height:1.8}
 .card .memo{display:block;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted);margin-top:2px}
 .card .code{display:inline-block;margin:4px 0 8px;font-size:22px;letter-spacing:4px;color:var(--red-dark)}
@@ -102,12 +104,17 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
 
   <section class="box" id="loginBox" hidden>
     <h2>로그인</h2>
-    <form id="loginForm">
+    <form id="loginForm" novalidate>
       <div class="field">
-        <label for="email">내 이메일</label>
-        <input id="email" type="email" autocomplete="email" required>
+        <label for="email">이메일</label>
+        <input id="email" type="email" autocomplete="username" required>
       </div>
-      <button class="btn primary" id="loginBtn" type="submit">로그인 링크 받기</button>
+      <div class="field">
+        <label for="password">비밀번호</label>
+        <input id="password" type="password" autocomplete="current-password">
+      </div>
+      <button class="btn primary" id="loginBtn" type="submit">로그인</button>
+      <button class="text-btn" id="magicBtn" type="button">비밀번호 없이 메일로 로그인 링크 받기</button>
     </form>
     <p class="msg" id="loginMsg" role="status"></p>
   </section>
@@ -472,16 +479,56 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
   }
   db.auth.onAuthStateChange((_event, session) => { setTimeout(() => render(session), 0); });
 
+  /* 로그인 에러를 알아듣기 쉽게 */
+  function authErrorText(err) {
+    const m = String((err && (err.message || err.error_description)) || '').toLowerCase();
+    const code = String((err && (err.code || err.error_code)) || '');
+    if (m.includes('invalid login credentials')) return '이메일이나 비밀번호가 맞지 않아요.';
+    if (m.includes('email not confirmed')) return '아직 확인이 안 된 계정이에요. Supabase의 Users에서 계정을 만들 때 Auto Confirm User를 켜 주세요.';
+    if (m.includes('not authorized')) return '이 이메일로는 로그인 메일을 보낼 수 없어요. Supabase 기본 메일은 Supabase 계정 이메일로만 보내져요. 비밀번호로 로그인해 주세요.';
+    if (m.includes('rate limit') || code.includes('rate_limit')) return '메일을 너무 자주 요청했어요. Supabase 기본 메일은 한 시간에 몇 통만 보낼 수 있어요. 비밀번호로 로그인하거나 한 시간 뒤에 다시 해 주세요.';
+    if (m.includes('signups not allowed') || m.includes('signup is disabled')) return '새 계정 만들기가 꺼져 있어요. Supabase의 Users에서 계정을 먼저 만들어 주세요.';
+    return '로그인하지 못했어요. ' + ((err && err.message) || '');
+  }
+
+  // 메일 링크가 만료됐거나 이미 쓰인 경우, 돌아온 주소에 에러가 붙어 와요.
+  (() => {
+    const hp = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const qp = new URLSearchParams(location.search);
+    const errCode = hp.get('error_code') || qp.get('error_code');
+    const errDesc = hp.get('error_description') || qp.get('error_description');
+    if (hp.get('error') || qp.get('error')) {
+      $('loginMsg').textContent = errCode === 'otp_expired'
+        ? '로그인 링크가 만료됐거나 이미 쓰였어요. 다시 받거나 비밀번호로 로그인해 주세요.'
+        : '로그인하지 못했어요. ' + (errDesc || '');
+      history.replaceState(null, '', location.pathname);
+    }
+  })();
+
   $('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = $('email').value.trim();
+    const password = $('password').value;
     const btn = $('loginBtn'), msg = $('loginMsg');
-    if (!email) return;
+    if (!email) { msg.textContent = '이메일을 적어 주세요.'; return; }
+    if (!password) { msg.textContent = '비밀번호를 적거나, 아래 "메일로 로그인 링크 받기"를 눌러 주세요.'; return; }
+    btn.disabled = true;
+    msg.textContent = '로그인하는 중...';
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    btn.disabled = false;
+    if (error) { console.error(error); msg.textContent = authErrorText(error); }
+    else { msg.textContent = ''; $('password').value = ''; }
+  });
+
+  $('magicBtn').addEventListener('click', async () => {
+    const email = $('email').value.trim();
+    const btn = $('magicBtn'), msg = $('loginMsg');
+    if (!email) { msg.textContent = '이메일을 먼저 적어 주세요.'; return; }
     btn.disabled = true;
     msg.textContent = '보내는 중...';
     const { error } = await db.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
     btn.disabled = false;
-    if (error) { console.error(error); msg.textContent = '링크를 보내지 못했어요: ' + error.message; }
+    if (error) { console.error(error); msg.textContent = authErrorText(error); }
     else { msg.textContent = '메일함을 확인해 주세요. 메일 속 링크를 누르면 이 페이지로 돌아와서 편지함이 열려요.'; }
   });
 
