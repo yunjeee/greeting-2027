@@ -148,12 +148,18 @@ svg{shape-rendering:crispEdges}
 @keyframes glow{50%{transform:scale(1.5)}}
 @keyframes drift{to{transform:translateX(12px)}}
 @keyframes burst{0%{transform:scale(.3);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+.hop{animation:hop .36s steps(3)}
+.heart-pop{animation:pop .8s steps(4) forwards}
+@keyframes hop-small{50%{transform:translateY(-7%)}}
+@keyframes pop-small{to{transform:translateY(-36px);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .hop{animation-name:hop-small}
+  .heart-pop{animation-name:pop-small}
+}
 @media (prefers-reduced-motion:no-preference){
   .next svg{animation:blink 1.1s steps(1) infinite}
   .sheep-btn{animation:bob 1.4s steps(1) infinite}
   .sheep-btn .eye{animation:wink 4.2s steps(1) infinite}
-  .hop{animation:hop .36s steps(3)}
-  .heart-pop{animation:pop .8s steps(4) forwards}
   .hp.glow svg{animation:glow .5s steps(2) 2}
   .cloud{animation:drift 8s steps(4) infinite alternate}
   .c2{animation-duration:11s}
@@ -430,7 +436,6 @@ svg{shape-rendering:crispEdges}
 
   /* ---------- 효과 ---------- */
   function hop() {
-    if (reduceMotion.matches) return;
     sheepSvg.classList.remove('hop');
     void sheepSvg.getBoundingClientRect();
     sheepSvg.classList.add('hop');
@@ -442,7 +447,7 @@ svg{shape-rendering:crispEdges}
     heart.style.left = (20 + Math.random() * 50) + '%';
     heart.style.top = (Math.random() * 20) + '%';
     heart.addEventListener('animationend', () => heart.remove());
-    setTimeout(() => heart.remove(), reduceMotion.matches ? 700 : 1200); // 동작 줄이기가 켜져 있으면 움직이지 않고 잠깐 떴다 사라짐
+    setTimeout(() => heart.remove(), 1200);
     sheepWrap.appendChild(heart);
   }
 
