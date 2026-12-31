@@ -319,7 +319,7 @@ svg{shape-rendering:crispEdges}
     </form>
 
     <div class="box done-box" id="doneBox" hidden>
-      <h2>답장 보냈다!</h2>
+      <h2 id="doneTitle">답장 보냈다!</h2>
       <p id="doneText"></p>
       <p class="hint" id="doneHint"></p>
       <p class="note" id="demoNote" hidden>미리보기라 실제로 저장되진 않았어.</p>
@@ -429,6 +429,7 @@ svg{shape-rendering:crispEdges}
     $('stampLegend').textContent = T('도장 하나 골라', '도장 하나 골라 주세요');
     msgEl.placeholder = T('아무 말이나 좋아', '아무 말이나 좋아요');
     $('endingTitle').textContent = T('새해 복 많이 받아!', '새해 복 많이 받으세요!');
+    $('doneTitle').textContent = T('답장 보냈다!', '답장 보냈어요!');
   }
   const allClear = () => state.envelopeOpened && remaining().length === 0;
 
@@ -599,7 +600,7 @@ svg{shape-rendering:crispEdges}
     nextBtn.hidden = false;
     const lines = [];
     if (state.letter) lines.push('To. ' + state.letter.to_name);
-    lines.push('새해 선물 왔다!');
+    lines.push(T('새해 선물 왔다!', '새해 선물이 왔어요!'));
     lines.push(T('아무 데나 눌러봐', '아무 데나 눌러 보세요'));
     applyPolite();
     setLine(lines.join('\n'));
@@ -655,7 +656,7 @@ svg{shape-rendering:crispEdges}
     setMode('busy');
     menuEl.hidden = true;
     nextBtn.hidden = true;
-    setLine('양이 갑자기 어디론가 뛰어간다!');
+    setLine(T('양이 갑자기 어디론가 뛰어간다!', '양이 갑자기 어디론가 뛰어갑니다!'));
     if (!reduceMotion.matches) {
       await wait(350);
       await playClass(sheepWrap, 'run-out', 700);
@@ -688,7 +689,7 @@ svg{shape-rendering:crispEdges}
     state.done.add(key);
     if (allClear()) {
       hop();
-      say(['이제 진짜 다 해 봤다!'], showEnding);
+      say([T('이제 진짜 다 해 봤다!', '이제 진짜 다 해 보셨네요!')], showEnding);
       return;
     }
     if (!state.letterReady) {
@@ -702,14 +703,14 @@ svg{shape-rendering:crispEdges}
   function bless() {
     glowHp();
     hop();
-    say(['양이 복을 한가득 줬다!', T('행운 +100\n건강 +100\n잔고는... 알아서 올려야 한대', '행운 +100\n건강 +100\n잔고는... 알아서 올려야 한대요')], () => complete('bless'));
+    say([T('양이 복을 한가득 줬다!', '양이 복을 한가득 줬습니다!'), T('행운 +100\n건강 +100\n잔고는... 알아서 올려야 한대', '행운 +100\n건강 +100\n잔고는... 알아서 올려야 한대요')], () => complete('bless'));
   }
 
   const PET_GOAL = 5;
   const petLine = () => T('양을 톡톡 누르거나 복복 쓰다듬어줘', '양을 톡톡 누르거나 복복 쓰다듬어 주세요') + '\n(' + state.pets + '/' + PET_GOAL + ')';
 
   function play() {
-    say(['양이 쓰다듬어 달라고 머리를 들이민다'], () => {
+    say([T('양이 쓰다듬어 달라고 머리를 들이민다', '양이 쓰다듬어 달라고 머리를 들이밉니다')], () => {
       setMode('pet');
       state.pets = 0;
       setLine(petLine());
@@ -726,7 +727,7 @@ svg{shape-rendering:crispEdges}
     popHeart();
     if (state.pets >= PET_GOAL) {
       endRub();
-      say(['양이랑 친해졌다!', { text: '기분 좋아서 방방 뛰는 중', fx: bounce }], () => complete('pet'));
+      say([T('양이랑 친해졌다!', '양이랑 친해졌습니다!'), { text: T('기분 좋아서 방방 뛰는 중', '기분 좋아서 방방 뛰는 중이에요'), fx: bounce }], () => complete('pet'));
     } else {
       setLine(petLine());
     }
@@ -782,12 +783,12 @@ svg{shape-rendering:crispEdges}
     if (first) state.blessing = BLESSINGS[Math.floor(Math.random() * BLESSINGS.length)];
     const b = state.blessing;
     say(first
-      ? ['양이 목을 가다듬는다...', { text: '양의 새해 덕담!\n' + b.text, fx: hop }]
+      ? [T('양이 목을 가다듬는다...', '양이 목을 가다듬습니다...'), { text: '양의 새해 덕담!\n' + b.text, fx: hop }]
       : [T('덕담은 하나만! 아까 그거 다시 해 줄게', '덕담은 하나만! 아까 그거 다시 해 줄게요'), b.text], () => complete('wish'));
   }
 
   function run() {
-    say(['도망칠 수 없다!', T('이미 2027년이 시작됐거든', '이미 2027년이 시작됐거든요')], () => complete('run'));
+    say([T('도망칠 수 없다!', '도망칠 수 없습니다!'), T('이미 2027년이 시작됐거든', '이미 2027년이 시작됐거든요')], () => complete('run'));
   }
 
   function openLetter() {
@@ -924,7 +925,7 @@ svg{shape-rendering:crispEdges}
   $('toReply').addEventListener('click', openReply);
   $('backToMenu').addEventListener('click', (e) => {
     e.stopPropagation();
-    if (allClear()) { hop(); say(['이제 진짜 다 해 봤다!'], showEnding); }
+    if (allClear()) { hop(); say([T('이제 진짜 다 해 봤다!', '이제 진짜 다 해 보셨네요!')], showEnding); }
     else openMenu();
   });
   $('endingReply').addEventListener('click', (e) => { e.stopPropagation(); openReply(); });
