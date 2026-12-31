@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>편지함</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{--ink:#2A211C;--red:#D2442B;--red-dark:#5E1C12;--muted:#6B5A4E;--cream:#FFF9EE;
+  --f-box:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFF9EE' d='M2 1h8v1h-8z M1 2h10v8h-10z M2 10h8v1h-8z'/%3E%3Cpath fill='%23E9DCC6' d='M10 2h1v8h-1z M2 10h8v1h-8z M1 9h1v1h-1z'/%3E%3Cpath fill='%232A211C' d='M2 0h8v1h-8z M1 1h1v1h-1z M10 1h1v1h-1z M0 2h1v8h-1z M11 2h1v8h-1z M1 10h1v1h-1z M10 10h1v1h-1z M2 11h8v1h-8z'/%3E%3C/svg%3E");--f-btn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFF9EE' d='M1 1h7v7h-7z'/%3E%3Cpath fill='%23FFFFFF' d='M1 1h7v1h-7z'/%3E%3Cpath fill='%23E9DCC6' d='M1 7h7v1h-7z'/%3E%3Cpath fill='%232A211C' d='M1 0h7v1h-7z M0 1h1v7h-1z M8 1h1v7h-1z M1 8h7v1h-7z'/%3E%3C/svg%3E");--f-btn-primary:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23D2442B' d='M1 1h7v7h-7z'/%3E%3Cpath fill='%23EE7A5C' d='M1 1h7v1h-7z'/%3E%3Cpath fill='%23A8321E' d='M1 7h7v1h-7z'/%3E%3Cpath fill='%232A211C' d='M1 0h7v1h-7z M0 1h1v7h-1z M8 1h1v7h-1z M1 8h7v1h-7z'/%3E%3C/svg%3E");--f-field:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFFDF7' d='M1 1h7v7h-7z'/%3E%3Cpath fill='%23FFFDF7' d='M1 1h7v1h-7z'/%3E%3Cpath fill='%23FFFDF7' d='M1 7h7v1h-7z'/%3E%3Cpath fill='%232A211C' d='M1 0h7v1h-7z M0 1h1v7h-1z M8 1h1v7h-1z M1 8h7v1h-7z'/%3E%3C/svg%3E");--f-field-focus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFFDF7' d='M1 1h7v7h-7z'/%3E%3Cpath fill='%23FFFDF7' d='M1 1h7v1h-7z'/%3E%3Cpath fill='%23FFFDF7' d='M1 7h7v1h-7z'/%3E%3Cpath fill='%23D2442B' d='M1 0h7v1h-7z M0 1h1v7h-1z M8 1h1v7h-1z M1 8h7v1h-7z'/%3E%3C/svg%3E");--f-tile-on:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFEBDD' d='M1 1h7v7h-7z'/%3E%3Cpath fill='%23FFEBDD' d='M1 1h7v1h-7z'/%3E%3Cpath fill='%23FFEBDD' d='M1 7h7v1h-7z'/%3E%3Cpath fill='%232A211C' d='M1 0h7v1h-7z M0 1h1v7h-1z M8 1h1v7h-1z M1 8h7v1h-7z'/%3E%3C/svg%3E");--f-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFFDF7' d='M1 1h7v7h-7z'/%3E%3Cpath fill='%23FFFDF7' d='M1 1h7v1h-7z'/%3E%3Cpath fill='%23FFFDF7' d='M1 7h7v1h-7z'/%3E%3Cpath fill='%23CDBFA8' d='M1 0h7v1h-7z M0 1h1v7h-1z M8 1h1v7h-1z M1 8h7v1h-7z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Galmuri14','Galmuri11',sans-serif;font-size:15px;font-synthesis:none;word-break:keep-all;overflow-wrap:break-word;background:#9A6B45 url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAABgklEQVR42q1WvW4CMQwOVoaKSieEdDploVOHTmzwBDwNb8RTVOrSV2i3Th06wRKdTkKIgZnBwqTOr3N4uoTw2f782clkt92YrrX9oG7GliV2Ol/wY9ZM2SYopRhcCbrpWvbB0HE5a6ZaCe0W7OBGw6DxDG6KHTCs7Blw3RKVFeZy5Zr2k/KXItI4RUEBFELHDruBailcYUKECT56RTFifwnLtCKhBL2AnmMaqI79Xw2oX0TiKUxXV4uHNQEbMBjr2+uLfohyCJ04wFhtP0BJN4oY40VOzFH0h2Ws9q2ziVOyhZ3FDCrmFxOoT4urXUjgpm8eH3e5Xi3XKxQP/TTZbTei2ZKwgz02z0/spM7ew4XNEeMTYmyIZHM6X37/9jIViR4W/mPiPq5HDmpWXoImHF09qN1IP94/F2buq9Z0LaRJT1TCBVqYeTAb2w95mUrtYI9uNqOmKUb68/XtbmI2lJwe01yM+qhM/ROF1WbBBkN8/LOFQsTpACW3efZmD74csFWvIADsUTibStAAAAAASUVORK5CYII=") left top/96px 96px repeat;image-rendering:pixelated}
+button,input{font:inherit;color:inherit}
+svg{shape-rendering:crispEdges}
+.sky{background:#8FCBEA url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIIAAACqCAIAAADungDxAAADuUlEQVR42u3bPWvbQBzH8dNxnmqnmEJJIdDFU6eMHfsG/DZK9r4Bv4HQ1WQvfQHZ2qGGLoYS6NRCm6UmJCX0ATvO5FA6nFFk2TpJp4c7W98fQfwtYjX6f6y7k5oErz9dC+I6khbAQGCAgcAAA4EBBgIDDAQGGAgMMBAYYCAwwEBggIHAAAOBAQYCAwwEBhgIDDAQGGAgMBAYYCAwwEBggIHAAAOBAQYCAwwEBhhIAYb9tgpfULuq5c/5na7224raVS3Diq3DrWRk8KEO3n79wwzJSonAAAOBAQYCAwwEBhgIDDAQGGAgMMBAYICBwAADgQEGAgMMBAYYCAwwEBhgIDDAQGCAgRbAQGDwiuGgc/8XcdSuanlxc6erg46idlXLsGLrcCsZGXyog48XM2ZIVkoEBhgIDDAQGGAgMMBAYICBwAADgcGY4fAktvUnzXrQPRyeHB291FsYCHMDDAQGGFgRNXOK9nZFxEqJQYnAAAPJyfC0c7+Luv5a6tc/bpZ7qe3qw+N+d9A/PF5+dQf9XMcJJtOZfs3Wbtsd9A2jzedXp1mOIxkZitRmA32VZDlOMJly32CZmEG71xNCzM/P17/z7+CUlVLlBu1eTxtkBIOh/JgBuG+obzgq/hYY3F8KQghFK4tk44TMoMQzJQIDDE1M6u1Y3rfAwNXQmAuChxnuJbJ8GwzVSmSk4gmrqOjxRq5RCwafpugnt1/CXdT111K/vnrwTO+ldlKLxeV4Mp2xdbuVjAw+1MHicswMyV00EWIn/9tnNG9FX75oL2Cw7J1FE8MjXN+s3AmNxJ7/Hl7MDaN5K9a7MI87e2aSpO5vPJSfEqN5yzGDbmJqB9dJwmR8r7cS+iPoksFwEVQXbekJRtgB1SiD8OoZCceXRWwYkI0yiGIkLQpqO/1oB2QDDdxKbDz94P23M8NYaf5B817XuSbk2qYKu7Ow6Ibh9IM3Zx+SFiGpLcs13XlyEVhLpK6MDWvr1M/fkqHqtYe3BllOweIijn2sU9+rSlx7rH8Qst9bOZ8noqdQ5NbE7i2q3DOJnYzeOf03FkI8lM89f7Dj8LNS/n3D9+m72J6r37+EEOLR5vvE7DyaMyn+M9fBEPZo2fS1JO1P4slxhNXjbKOHKgsgpUfWzbU4zhZ6KIcAFSXmsRUYapcADHOStxi6k6rcCcBzDH88Yp1Uu/Txr2GkMq/WrGdEFT1u9IeL/XvbC1Dw4qinD2rluJG14870PeOyquqFXI4perdb77DLgt9TEvy6GIFhm/IfOOtIBMMmdZ8AAAAASUVORK5CYII=") center bottom/cover no-repeat;padding:36px 20px 40px}
+.ground{height:36px;margin-top:-12px;position:relative;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAYAAAADFL+5AAABDUlEQVR42s2SvUoDURCFvyyptlgWRMQqhUTIkyjaCFrtO2yZ50ijL7OtTxBSLBi8kOJyERFChNh5LWTW8e4Pq1H0VGdmz5w5d1j4b5gtph7Ae++F99ELny2m/mV+5ds0YT8Km8ZZAM5vTiveZWacrXrGWYyzXN4+N3qG88ZZIoC8yD6ZttV5kXkxy4vMS78pqJ7R+lA76HPm38SwKf1XcH/3xNHx3rfno11fsMvyHwnQdZk+3wZn1yd/+w9clK9VcXiwj3t4rHFdrzdb0iQGqPHJeARAuVyRJnHNQ/TrzRaANIkZinm5XAEfYjERiJHuaUzGo2pGNHq5fojeE4lQJ+ta9G5Q14TXagsZat4AHMClbJhZdTkAAAAASUVORK5CYII=") left top/96px 36px repeat-x}
+.top{max-width:960px;margin:0 auto}
+.top .small{margin:0 0 8px;font-family:'Galmuri11',sans-serif;font-size:12px;letter-spacing:3px}
+.top h1{margin:0;font-family:'Galmuri11',sans-serif;font-size:36px;font-weight:700;line-height:1.3}
+.top .sub{margin:8px 0 0;color:var(--ink)}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 72px}
+.box{border:12px solid transparent;border-image:var(--f-box) 4 fill / 12px stretch;padding:8px 10px;max-width:480px;filter:drop-shadow(3px 3px 0 rgba(42,33,28,.4));image-rendering:auto;margin-bottom:18px}
+.box h2{margin:0 0 10px;font-family:'Galmuri11',sans-serif;font-size:24px;font-weight:700}
+.box p{margin:0 0 10px;line-height:1.75}
+label{display:block;margin-bottom:4px;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
+input[type="email"]{width:100%;border:9px solid transparent;border-image:var(--f-field) 3 fill / 9px stretch;border-radius:0;background:none;padding:2px 4px;font-size:16px;margin-bottom:12px;outline:none}
+input[type="email"]:focus{border-image-source:var(--f-field-focus)}
+.btn{min-height:46px;padding:0 8px;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;background:none;cursor:pointer;filter:drop-shadow(2px 2px 0 rgba(42,33,28,.35))}
+.btn.primary{border-image-source:var(--f-btn-primary);color:var(--cream);width:100%}
+.btn:active{transform:translateY(2px);filter:none}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
+.msg{margin:10px 0 0;font-family:'Galmuri11',sans-serif;font-size:12px;line-height:1.7;color:var(--cream);text-shadow:1px 1px 0 var(--ink)}
+.box .msg{text-shadow:none}
+.box .msg{color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;color:var(--cream)}
+.bar .count{font-family:'Galmuri11',sans-serif;font-size:24px;font-weight:700}
+.bar .who{display:block;font-family:'Galmuri11',sans-serif;font-size:12px;font-weight:400;margin-top:4px}
+.bar .tools{display:flex;gap:10px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{position:relative;border:12px solid transparent;border-image:var(--f-box) 4 fill / 12px stretch;padding:6px 8px;filter:drop-shadow(3px 3px 0 rgba(42,33,28,.4));image-rendering:auto}
+.card.example{opacity:.85}
+.card .head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card .head svg{width:28px;height:28px;flex:none}
+.card .name{font-weight:700;word-break:break-all}
+.card .date{display:block;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted);margin-top:2px}
+.card .text{margin:0;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;min-height:32px}
+.card .keyword{padding:0 2px;border:9px solid transparent;border-image:var(--f-tile-on) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--red-dark)}
+.card .del{margin-left:auto;min-height:36px;padding:0 4px;border:9px solid transparent;border-image:var(--f-tile) 3 fill / 9px stretch;background:none;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted);cursor:pointer}
+.card .del:hover{color:var(--ink)}
+.card .del:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{min-height:46px;padding:0 6px;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;background:none;cursor:pointer;font-family:'Galmuri11',sans-serif;font-size:12px;filter:drop-shadow(2px 2px 0 rgba(42,33,28,.35))}
+.tab,.bar .btn{color:var(--ink)}
+.tab[aria-selected="true"]{border-image-source:var(--f-btn-primary);color:var(--cream)}
+.tab:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.who{font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--cream);text-shadow:1px 1px 0 var(--ink)}
+.btn.small{min-height:40px;font-family:'Galmuri11',sans-serif;font-size:12px}
+.letter-form{max-width:none}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.field{margin-bottom:10px}
+.field input,.field textarea{width:100%;border:9px solid transparent;border-image:var(--f-field) 3 fill / 9px stretch;border-radius:0;background:none;padding:2px 4px;font-size:16px;line-height:1.6;outline:none;font-family:inherit}
+.field input:focus,.field textarea:focus{border-image-source:var(--f-field-focus)}
+.field textarea{resize:vertical;min-height:140px}
+.field .hint{font-size:12px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.actions .btn{flex:0 1 auto;width:auto}
+.error{margin:6px 0 0;color:var(--red)}
+.empty{margin:0;color:var(--cream);text-shadow:1px 1px 0 var(--ink);font-family:'Galmuri11',sans-serif;font-size:12px;line-height:1.8}
+.card .memo{display:block;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted);margin-top:2px}
+.card .code{display:inline-block;margin:4px 0 8px;font-size:22px;letter-spacing:4px;color:var(--red-dark)}
+.card .preview{margin:0;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.card .link-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card .mini{min-height:40px;padding:0 4px;border:9px solid transparent;border-image:var(--f-tile) 3 fill / 9px stretch;background:none;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.card .mini:hover{border-image-source:var(--f-tile-on)}
+.card .mini:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
+.card .chips{display:flex;flex-wrap:wrap;gap:6px}
+.card .from-letter{padding:0 2px;border:9px solid transparent;border-image:var(--f-tile) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:2px 8px;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;filter:drop-shadow(2px 2px 0 rgba(42,33,28,.35))}
+</style>
+</head>
+<body>
+<header class="sky">
+  <div class="top">
+    <p class="small">2027 LETTERS</p>
+    <h1>편지함</h1>
+    <p class="sub">친구마다 편지 쓰고, 답장 모아 보는 곳</p>
+  </div>
+</header>
+<div class="ground" aria-hidden="true"></div>
+<main class="wrap">
+
+  <section class="box" id="setupBox" hidden>
+    <h2>아직 연결 전이에요</h2>
+    <p>config.js에 Supabase 주소와 Publishable key를 넣으면 편지함이 열려요. 아래는 어떻게 보이는지 보여 주는 예시예요.</p>
+  </section>
+
+  <section class="box" id="loginBox" hidden>
+    <h2>로그인</h2>
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">내 이메일</label>
+        <input id="email" type="email" autocomplete="email" required>
+      </div>
+      <button class="btn primary" id="loginBtn" type="submit">로그인 링크 받기</button>
+    </form>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="편지함 보기">
+        <button class="tab" role="tab" id="tabReplies" aria-selected="true" aria-controls="panelReplies" type="button">받은 답장 <span id="replyCount"></span></button>
+        <button class="tab" role="tab" id="tabLetters" aria-selected="false" aria-controls="panelLetters" type="button">보낸 편지 <span id="letterCount"></span></button>
+      </div>
+      <div class="tools">
+        <span class="who" id="who"></span>
+        <button class="btn small" id="refresh" type="button">새로고침</button>
+        <button class="btn small" id="logout" type="button">로그아웃</button>
+      </div>
+    </div>
+    <p class="msg" id="appMsg" role="status"></p>
+
+    <section id="panelReplies" role="tabpanel" aria-labelledby="tabReplies">
+      <p class="empty" id="repliesEmpty" hidden>아직 도착한 답장이 없어요. 답장이 있는데 안 보인다면 schema.sql의 is_owner에 적은 이메일이 지금 로그인한 이메일과 같은지 확인해 주세요.</p>
+      <ul class="cards" id="replyCards"></ul>
+    </section>
+
+    <section id="panelLetters" role="tabpanel" aria-labelledby="tabLetters" hidden>
+      <form class="box letter-form" id="letterForm" novalidate>
+        <h2 id="formTitle">새 편지 쓰기</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="toName">편지에 보일 이름</label>
+            <input id="toName" maxlength="20" required>
+          </div>
+          <div class="field">
+            <label for="memo">나만 보는 메모 <span class="hint">(동명이인 구분용)</span></label>
+            <input id="memo" maxlength="40" placeholder="예: 대학 동기 지민">
+          </div>
+        </div>
+        <div class="field">
+          <label for="title">제목</label>
+          <input id="title" maxlength="40" placeholder="비워 두면 '새해 복 많이 받아!'">
+        </div>
+        <div class="field">
+          <label for="body">편지</label>
+          <textarea id="body" maxlength="2000" rows="6" required></textarea>
+        </div>
+        <div class="field">
+          <label for="ps">추신 <span class="hint">(선택)</span></label>
+          <input id="ps" maxlength="200">
+        </div>
+        <p class="error" id="formError" role="alert" hidden></p>
+        <div class="actions">
+          <button class="btn primary" id="saveBtn" type="submit">저장하고 코드 만들기</button>
+          <button class="btn" id="cancelEdit" type="button" hidden>고치기 취소</button>
+        </div>
+      </form>
+      <p class="empty" id="lettersEmpty" hidden>아직 쓴 편지가 없어요. 위에서 첫 편지를 써 보세요.</p>
+      <ul class="cards" id="letterCards"></ul>
+    </section>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<template id="replyTpl">
+  <li class="card">
+    <div class="head">
+      <span class="stamp"></span>
+      <div><span class="name"></span><span class="date"></span></div>
+    </div>
+    <p class="text"></p>
+    <div class="foot">
+      <div class="chips"><span class="from-letter"></span><span class="keyword" hidden></span></div>
+      <button class="del" type="button">지우기</button>
+    </div>
+  </li>
+</template>
+
+<template id="letterTpl">
+  <li class="card">
+    <span class="name"></span>
+    <span class="memo" hidden></span>
+    <span class="code"></span>
+    <p class="preview"></p>
+    <div class="link-row">
+      <button class="mini copy" type="button">링크 복사</button>
+      <a class="mini open" target="_blank" rel="noopener">열어 보기</a>
+      <button class="mini edit" type="button">고치기</button>
+      <button class="mini remove" type="button">지우기</button>
+    </div>
+    <div class="foot"><span class="date"></span><span class="date replies"></span></div>
+  </li>
+</template>
+
+<template id="stamp-heart"><svg viewBox="0 0 7 7" aria-hidden="true"><path fill="#5E1C12" d="M1 0h2v1h-2z M4 0h2v1h-2z M0 1h1v1h-1z M3 1h1v1h-1z M6 1h1v1h-1z M0 2h1v1h-1z M6 2h1v1h-1z M0 3h1v1h-1z M6 3h1v1h-1z M1 4h1v1h-1z M5 4h1v1h-1z M2 5h1v1h-1z M4 5h1v1h-1z M3 6h1v1h-1z"/><path fill="#D2442B" d="M2 1h1v1h-1z M4 1h2v1h-2z M1 2h5v1h-5z M1 3h5v1h-5z M2 4h3v1h-3z M3 5h1v1h-1z"/><path fill="#EE7A5C" d="M1 1h1v1h-1z"/></svg></template>
+<template id="stamp-sheep"><svg viewBox="0 0 7 7" aria-hidden="true"><path fill="#D2442B" d="M1 0h5v1h-5z M0 1h7v2h-7z M0 3h2v1h-2z M5 3h2v1h-2z"/><path fill="#2A211C" d="M2 2h3v4h-3z M1 3h1v1h-1z M5 3h1v1h-1z"/><path fill="#fff" d="M2 3h1v1h-1z M4 3h1v1h-1z"/></svg></template>
+<template id="stamp-star"><svg viewBox="0 0 7 7" aria-hidden="true"><path fill="#E0A21B" d="M3 0h1v1h-1z M2 1h3v1h-3z M0 2h7v1h-7z M1 3h5v1h-5z M2 4h3v1h-3z M1 5h2v1h-2z M4 5h2v1h-2z M0 6h2v1h-2z M5 6h2v1h-2z"/></svg></template>
+<template id="stamp-smile"><svg viewBox="0 0 7 7" aria-hidden="true"><path fill="#F2C14E" d="M1 0h5v1h-5z M0 1h7v5h-7z M1 6h5v1h-5z"/><path fill="#2A211C" d="M2 2h1v1h-1z M4 2h1v1h-1z M1 4h1v1h-1z M5 4h1v1h-1z M2 5h3v1h-3z"/></svg></template>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const CFG = window.NEWYEAR_CONFIG || {};
+  const CONFIGURED = Boolean(CFG.supabaseUrl && CFG.supabaseKey && !/YOUR/i.test(CFG.supabaseUrl + CFG.supabaseKey));
+  const $ = (id) => document.getElementById(id);
+  const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 0, O, 1, I 뺌
+  const DEFAULT_TITLE = '새해 복 많이 받아!';
+
+  const replyCards = $('replyCards'), letterCards = $('letterCards'), appMsg = $('appMsg');
+  const form = $('letterForm'), saveBtn = $('saveBtn'), cancelEdit = $('cancelEdit'), formError = $('formError');
+  const f = { toName: $('toName'), memo: $('memo'), title: $('title'), body: $('body'), ps: $('ps') };
+
+  let db = null;
+  let letters = [];
+  let replies = [];
+  let editingId = null;
+
+  /* ---------- 도구 ---------- */
+  function newCode() {
+    const bytes = new Uint8Array(6);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (n) => ALPHABET[n % ALPHABET.length]).join('');
+  }
+  function letterLink(code) {
+    const url = new URL('./', location.href);
+    url.search = '';
+    url.hash = '';
+    url.searchParams.set('c', code);
+    return url.toString();
+  }
+  function formatDate(iso) {
+    return new Date(iso).toLocaleString('ko-KR', {
+      timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit',
+    });
+  }
+  let toastTimer = null;
+  function toast(text) {
+    const t = $('toast');
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+  }
+  function letterLabel(code) {
+    if (!code) return '코드 없이 온 답장';
+    const l = letters.find((x) => x.code === code);
+    if (!l) return '지운 편지 (' + code + ')';
+    return l.to_name + '한테 쓴 편지' + (l.memo ? ' / ' + l.memo : '');
+  }
+
+  /* ---------- 탭 ---------- */
+  function selectTab(which) {
+    const replies = which === 'replies';
+    $('tabReplies').setAttribute('aria-selected', String(replies));
+    $('tabLetters').setAttribute('aria-selected', String(!replies));
+    $('panelReplies').hidden = !replies;
+    $('panelLetters').hidden = replies;
+  }
+  $('tabReplies').addEventListener('click', () => selectTab('replies'));
+  $('tabLetters').addEventListener('click', () => selectTab('letters'));
+
+  /* ---------- 그리기 ---------- */
+  function renderReplies() {
+    $('replyCount').textContent = replies.length ? '(' + replies.length + ')' : '';
+    $('repliesEmpty').hidden = replies.length > 0 || !db;
+    replyCards.replaceChildren(...replies.map((row) => {
+      const li = $('replyTpl').content.firstElementChild.cloneNode(true);
+      const key = ['heart', 'sheep', 'star', 'smile'].includes(row.stamp) ? row.stamp : 'heart';
+      li.querySelector('.stamp').appendChild($('stamp-' + key).content.firstElementChild.cloneNode(true));
+      li.querySelector('.name').textContent = row.name;
+      li.querySelector('.date').textContent = formatDate(row.created_at);
+      li.querySelector('.text').textContent = row.message;
+      li.querySelector('.from-letter').textContent = letterLabel(row.letter_code);
+      const kw = li.querySelector('.keyword');
+      if (row.fortune) { kw.hidden = false; kw.textContent = '운세: ' + row.fortune; }
+      const del = li.querySelector('.del');
+      if (!db) { del.remove(); li.classList.add('example'); }
+      else {
+        del.setAttribute('aria-label', row.name + '의 답장 지우기');
+        del.addEventListener('click', () => removeReply(row));
+      }
+      return li;
+    }));
+  }
+
+  function renderLetters() {
+    $('letterCount').textContent = letters.length ? '(' + letters.length + ')' : '';
+    $('lettersEmpty').hidden = letters.length > 0;
+    letterCards.replaceChildren(...letters.map((l) => {
+      const li = $('letterTpl').content.firstElementChild.cloneNode(true);
+      li.querySelector('.name').textContent = 'To. ' + l.to_name;
+      const memo = li.querySelector('.memo');
+      if (l.memo) { memo.hidden = false; memo.textContent = l.memo; }
+      li.querySelector('.code').textContent = l.code;
+      li.querySelector('.preview').textContent = l.body;
+      li.querySelector('.date').textContent = formatDate(l.created_at);
+      const n = replies.filter((r) => r.letter_code === l.code).length;
+      li.querySelector('.replies').textContent = n ? '답장 ' + n + '통' : '아직 답장 없음';
+      const link = letterLink(l.code);
+      const open = li.querySelector('.open');
+      open.href = link;
+      li.querySelector('.copy').addEventListener('click', () => copyLink(link, l.to_name));
+      const edit = li.querySelector('.edit'), remove = li.querySelector('.remove');
+      if (!db) { edit.remove(); remove.remove(); li.classList.add('example'); }
+      else {
+        edit.addEventListener('click', () => startEdit(l));
+        remove.addEventListener('click', () => removeLetter(l));
+      }
+      return li;
+    }));
+  }
+
+  async function copyLink(link, name) {
+    try {
+      await navigator.clipboard.writeText(link);
+      toast(name + ' 링크를 복사했어요');
+    } catch (err) {
+      window.prompt('이 링크를 복사해서 보내세요', link);
+    }
+  }
+
+  /* ---------- 불러오기 ---------- */
+  async function loadAll() {
+    appMsg.textContent = '불러오는 중...';
+    const [lRes, rRes] = await Promise.all([
+      db.from('letters').select('id, created_at, code, to_name, memo, title, body, ps').order('created_at', { ascending: true }),
+      db.from('replies').select('id, created_at, name, message, stamp, fortune, letter_code').order('created_at', { ascending: false }),
+    ]);
+    if (lRes.error || rRes.error) {
+      console.error(lRes.error || rRes.error);
+      appMsg.textContent = '불러오지 못했어요. 잠시 뒤에 새로고침해 주세요.';
+      return;
+    }
+    letters = lRes.data;
+    replies = rRes.data;
+    appMsg.textContent = '';
+    renderReplies();
+    renderLetters();
+  }
+
+  /* ---------- 편지 쓰기 ---------- */
+  function resetForm() {
+    editingId = null;
+    form.reset();
+    $('formTitle').textContent = '새 편지 쓰기';
+    saveBtn.textContent = '저장하고 코드 만들기';
+    cancelEdit.hidden = true;
+    formError.hidden = true;
+  }
+  function startEdit(l) {
+    editingId = l.id;
+    f.toName.value = l.to_name;
+    f.memo.value = l.memo || '';
+    f.title.value = l.title || '';
+    f.body.value = l.body;
+    f.ps.value = l.ps || '';
+    $('formTitle').textContent = 'To. ' + l.to_name + ' 편지 고치기';
+    saveBtn.textContent = '고친 내용 저장';
+    cancelEdit.hidden = false;
+    formError.hidden = true;
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    f.body.focus({ preventScroll: true });
+  }
+  cancelEdit.addEventListener('click', resetForm);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!db) return;
+    const rec = {
+      to_name: f.toName.value.trim(),
+      memo: f.memo.value.trim() || null,
+      title: f.title.value.trim() || null,
+      body: f.body.value.trim(),
+      ps: f.ps.value.trim() || null,
+    };
+    if (!rec.to_name || !rec.body) {
+      formError.textContent = '편지에 보일 이름과 편지 내용은 꼭 적어 주세요.';
+      formError.hidden = false;
+      return;
+    }
+    formError.hidden = true;
+    saveBtn.disabled = true;
+    try {
+      if (editingId) {
+        const { error } = await db.from('letters').update(rec).eq('id', editingId);
+        if (error) throw error;
+        toast('고친 내용을 저장했어요');
+      } else {
+        let lastError = null;
+        for (let i = 0; i < 5; i += 1) {
+          const { error } = await db.from('letters').insert({ ...rec, code: newCode() });
+          lastError = error;
+          if (!error || error.code !== '23505') break; // 23505: 코드가 겹치면 다시 만들기
+        }
+        if (lastError) throw lastError;
+        toast(rec.to_name + ' 편지를 저장했어요. 링크를 복사해서 보내 주세요');
+      }
+      resetForm();
+      await loadAll();
+    } catch (err) {
+      console.error(err);
+      formError.textContent = '저장하지 못했어요. ' + (err.message || '');
+      formError.hidden = false;
+    } finally {
+      saveBtn.disabled = false;
+    }
+  });
+
+  async function removeLetter(l) {
+    const label = 'To. ' + l.to_name + (l.memo ? ' (' + l.memo + ')' : '');
+    if (!window.confirm(label + ' 편지를 지울까요? 이 코드로는 더 이상 편지를 볼 수 없어요. 받은 답장은 남아 있어요.')) return;
+    const { error } = await db.from('letters').delete().eq('id', l.id);
+    if (error) { console.error(error); appMsg.textContent = '지우지 못했어요. 잠시 뒤에 다시 해 주세요.'; return; }
+    if (editingId === l.id) resetForm();
+    letters = letters.filter((x) => x.id !== l.id);
+    renderLetters();
+    renderReplies();
+  }
+
+  async function removeReply(row) {
+    if (!window.confirm(row.name + '의 답장을 지울까요? 지우면 되돌릴 수 없어요.')) return;
+    const { error } = await db.from('replies').delete().eq('id', row.id);
+    if (error) { console.error(error); appMsg.textContent = '지우지 못했어요. 잠시 뒤에 다시 해 주세요.'; return; }
+    replies = replies.filter((x) => x.id !== row.id);
+    renderReplies();
+    renderLetters();
+  }
+
+  /* ---------- 연결 전: 예시만 보여 주기 ---------- */
+  if (!CONFIGURED || !window.supabase) {
+    $('setupBox').hidden = false;
+    $('app').hidden = false;
+    $('refresh').hidden = true;
+    $('logout').hidden = true;
+    saveBtn.disabled = true;
+    const now = new Date().toISOString();
+    letters = [
+      { id: 1, created_at: now, code: '7KQ2MX', to_name: '지민', memo: '대학 동기 지민', body: '올해도 같이 놀아줘서 고마웠어. 새해에도 잘 부탁해!' },
+      { id: 2, created_at: now, code: 'H4PZ8R', to_name: '지민', memo: '고등학교 지민', body: '우리 벌써 몇 년째냐. 2027년에도 자주 보자!' },
+    ];
+    replies = [
+      { id: 1, created_at: now, name: '지민', message: '답장이 오면 이렇게 카드로 쌓여요.', stamp: 'sheep', fortune: '행운', letter_code: '7KQ2MX' },
+      { id: 2, created_at: now, name: '지민', message: '이름이 같아도 어느 편지에 온 답장인지 보여요.', stamp: 'star', letter_code: 'H4PZ8R' },
+    ];
+    renderReplies();
+    renderLetters();
+    return;
+  }
+
+  /* ---------- 로그인 ---------- */
+  db = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+  let loadedFor = null;
+
+  function render(session) {
+    const signedIn = Boolean(session && session.user);
+    $('loginBox').hidden = signedIn;
+    $('app').hidden = !signedIn;
+    if (!signedIn) { loadedFor = null; return; }
+    $('who').textContent = (session.user.email || '') + '(으)로 로그인됨';
+    if (loadedFor !== session.user.id) {
+      loadedFor = session.user.id;
+      loadAll();
+    }
+  }
+  db.auth.onAuthStateChange((_event, session) => { setTimeout(() => render(session), 0); });
+
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = $('email').value.trim();
+    const btn = $('loginBtn'), msg = $('loginMsg');
+    if (!email) return;
+    btn.disabled = true;
+    msg.textContent = '보내는 중...';
+    const { error } = await db.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+    btn.disabled = false;
+    if (error) { console.error(error); msg.textContent = '링크를 보내지 못했어요: ' + error.message; }
+    else { msg.textContent = '메일함을 확인해 주세요. 메일 속 링크를 누르면 이 페이지로 돌아와서 편지함이 열려요.'; }
+  });
+
+  $('refresh').addEventListener('click', loadAll);
+  $('logout').addEventListener('click', async () => {
+    await db.auth.signOut();
+    letters = []; replies = [];
+    renderReplies(); renderLetters();
+  });
+})();
+</script>
+</body>
+</html>
