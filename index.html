@@ -36,7 +36,12 @@ svg{shape-rendering:crispEdges}
 .stage{position:relative;max-width:440px;margin:0 auto;height:100vh;height:100dvh;min-height:620px;display:flex;flex-direction:column;overflow:hidden;background:#3A2A20}
 .scene{position:relative;flex:1 1 auto;min-height:280px;background:#8FCBEA url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIIAAACqCAIAAADungDxAAADuUlEQVR42u3bPWvbQBzH8dNxnmqnmEJJIdDFU6eMHfsG/DZK9r4Bv4HQ1WQvfQHZ2qGGLoYS6NRCm6UmJCX0ATvO5FA6nFFk2TpJp4c7W98fQfwtYjX6f6y7k5oErz9dC+I6khbAQGCAgcAAA4EBBgIDDAQGGAgMMBAYYCAwwEBggIHAAAOBAQYCAwwEBhgIDDAQGGAgMBAYYCAwwEBggIHAAAOBAQYCAwwEBhhIAYb9tgpfULuq5c/5na7224raVS3Diq3DrWRk8KEO3n79wwzJSonAAAOBAQYCAwwEBhgIDDAQGGAgMMBAYICBwAADgQEGAgMMBAYYCAwwEBhgIDDAQGCAgRbAQGDwiuGgc/8XcdSuanlxc6erg46idlXLsGLrcCsZGXyog48XM2ZIVkoEBhgIDDAQGGAgMMBAYICBwAADgcGY4fAktvUnzXrQPRyeHB291FsYCHMDDAQGGFgRNXOK9nZFxEqJQYnAAAPJyfC0c7+Luv5a6tc/bpZ7qe3qw+N+d9A/PF5+dQf9XMcJJtOZfs3Wbtsd9A2jzedXp1mOIxkZitRmA32VZDlOMJly32CZmEG71xNCzM/P17/z7+CUlVLlBu1eTxtkBIOh/JgBuG+obzgq/hYY3F8KQghFK4tk44TMoMQzJQIDDE1M6u1Y3rfAwNXQmAuChxnuJbJ8GwzVSmSk4gmrqOjxRq5RCwafpugnt1/CXdT111K/vnrwTO+ldlKLxeV4Mp2xdbuVjAw+1MHicswMyV00EWIn/9tnNG9FX75oL2Cw7J1FE8MjXN+s3AmNxJ7/Hl7MDaN5K9a7MI87e2aSpO5vPJSfEqN5yzGDbmJqB9dJwmR8r7cS+iPoksFwEVQXbekJRtgB1SiD8OoZCceXRWwYkI0yiGIkLQpqO/1oB2QDDdxKbDz94P23M8NYaf5B817XuSbk2qYKu7Ow6Ibh9IM3Zx+SFiGpLcs13XlyEVhLpK6MDWvr1M/fkqHqtYe3BllOweIijn2sU9+rSlx7rH8Qst9bOZ8noqdQ5NbE7i2q3DOJnYzeOf03FkI8lM89f7Dj8LNS/n3D9+m72J6r37+EEOLR5vvE7DyaMyn+M9fBEPZo2fS1JO1P4slxhNXjbKOHKgsgpUfWzbU4zhZ6KIcAFSXmsRUYapcADHOStxi6k6rcCcBzDH88Yp1Uu/Txr2GkMq/WrGdEFT1u9IeL/XvbC1Dw4qinD2rluJG14870PeOyquqFXI4perdb77DLgt9TEvy6GIFhm/IfOOtIBMMmdZ8AAAAASUVORK5CYII=") center bottom/cover no-repeat;image-rendering:pixelated}
 .stage[data-mode="letter"] .scene,.stage[data-mode="reply"] .scene,.stage[data-mode="done"] .scene{flex:0 0 196px;min-height:0}
-.stage:not([data-mode="title"]):not([data-mode="code"]) .title{display:none}
+.stage:not([data-mode="title"]):not([data-mode="code"]):not([data-mode="ending"]) .title{display:none}
+.fw{position:absolute;width:54px;height:54px;z-index:1}
+.stage:not([data-mode="ending"]) .fw{display:none}
+.fw1{left:7%;top:31%}
+.fw2{right:9%;top:23%;width:44px;height:44px}
+.fw3{left:60%;top:45%;width:40px;height:40px}
 .stage[data-mode="letter"] .c2,.stage[data-mode="reply"] .c2,.stage[data-mode="done"] .c2,.stage[data-mode="letter"] .c3,.stage[data-mode="reply"] .c3,.stage[data-mode="done"] .c3{display:none}
 
 .hud{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;font-family:'Galmuri11',sans-serif;font-size:12px;letter-spacing:1px;color:var(--ink);z-index:3}
@@ -52,7 +57,8 @@ svg{shape-rendering:crispEdges}
 
 .sheep-wrap{position:absolute;left:50%;bottom:-4px;width:min(64vw,275px);transform:translateX(-56%);z-index:1}
 .stage[data-mode="letter"] .sheep-wrap,.stage[data-mode="reply"] .sheep-wrap,.stage[data-mode="done"] .sheep-wrap{width:125px}
-.sheep-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:default}
+.stage,.stage button,.stage input,.stage textarea{touch-action:manipulation}
+.sheep-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:default;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sheep-btn[aria-disabled="false"]{cursor:pointer}
 .sheep-btn svg{display:block;width:100%;height:auto}
 .sheep-btn:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
@@ -125,6 +131,14 @@ svg{shape-rendering:crispEdges}
 .error{margin:8px 0 0;color:var(--red)}
 .done-box h2{margin:0 0 8px;font-family:'Galmuri11',sans-serif;font-size:24px;font-weight:700;line-height:1.4}
 .done-box p{margin:0;line-height:1.8}
+.done-box .hint{margin-top:10px;white-space:pre-line;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
+.ending .label{margin:0 0 4px;font-family:'Galmuri11',sans-serif;font-size:12px;letter-spacing:3px;color:var(--red-dark)}
+.ending h2{margin:0 0 8px;font-family:'Galmuri11',sans-serif;font-size:24px;font-weight:700;line-height:1.4}
+.ending .msg{margin:0;line-height:1.8;white-space:pre-line}
+.clear-list{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-family:'Galmuri11',sans-serif;font-size:12px}
+.clear-list li{display:flex;align-items:center;gap:6px}
+.clear-list svg{width:14px;height:10px;flex:none}
+.ending .from{margin:12px 0 0;text-align:right}
 
 @keyframes blink{50%{opacity:0}}
 @keyframes hop{50%{transform:translateY(-14%)}}
@@ -133,6 +147,7 @@ svg{shape-rendering:crispEdges}
 @keyframes pop{to{transform:translateY(-66px);opacity:0}}
 @keyframes glow{50%{transform:scale(1.5)}}
 @keyframes drift{to{transform:translateX(12px)}}
+@keyframes burst{0%{transform:scale(.3);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
 @media (prefers-reduced-motion:no-preference){
   .next svg{animation:blink 1.1s steps(1) infinite}
   .sheep-btn{animation:bob 1.4s steps(1) infinite}
@@ -143,6 +158,10 @@ svg{shape-rendering:crispEdges}
   .cloud{animation:drift 8s steps(4) infinite alternate}
   .c2{animation-duration:11s}
   .c3{animation-duration:14s}
+  .fw{animation:burst 1.6s steps(4) infinite}
+  .fw2{animation-delay:.5s}
+  .fw3{animation-delay:1s}
+  .stage[data-mode="ending"] #sheepSvg{animation:hop .5s steps(3) infinite}
 }
 </style>
 </head>
@@ -153,6 +172,10 @@ svg{shape-rendering:crispEdges}
     <svg class="cloud c1" viewBox="0 0 16 6" aria-hidden="true"><path fill="#B5D8E8" d="M4 0h4v1h-4z M2 1h2v1h-2z M8 1h2v1h-2z M11 1h3v1h-3z M1 2h1v1h-1z M10 2h1v1h-1z M14 2h1v1h-1z M0 3h1v1h-1z M15 3h1v1h-1z M0 4h1v1h-1z M15 4h1v1h-1z M1 5h14v1h-14z"/><path fill="#FFFFFF" d="M4 1h4v1h-4z M2 2h8v1h-8z M11 2h3v1h-3z M1 3h14v1h-14z"/><path fill="#E4F1F7" d="M1 4h14v1h-14z"/></svg>
     <svg class="cloud c2" viewBox="0 0 16 6" aria-hidden="true"><path fill="#B5D8E8" d="M4 0h4v1h-4z M2 1h2v1h-2z M8 1h2v1h-2z M11 1h3v1h-3z M1 2h1v1h-1z M10 2h1v1h-1z M14 2h1v1h-1z M0 3h1v1h-1z M15 3h1v1h-1z M0 4h1v1h-1z M15 4h1v1h-1z M1 5h14v1h-14z"/><path fill="#FFFFFF" d="M4 1h4v1h-4z M2 2h8v1h-8z M11 2h3v1h-3z M1 3h14v1h-14z"/><path fill="#E4F1F7" d="M1 4h14v1h-14z"/></svg>
     <svg class="cloud c3" viewBox="0 0 16 6" aria-hidden="true"><path fill="#B5D8E8" d="M4 0h4v1h-4z M2 1h2v1h-2z M8 1h2v1h-2z M11 1h3v1h-3z M1 2h1v1h-1z M10 2h1v1h-1z M14 2h1v1h-1z M0 3h1v1h-1z M15 3h1v1h-1z M0 4h1v1h-1z M15 4h1v1h-1z M1 5h14v1h-14z"/><path fill="#FFFFFF" d="M4 1h4v1h-4z M2 2h8v1h-8z M11 2h3v1h-3z M1 3h14v1h-14z"/><path fill="#E4F1F7" d="M1 4h14v1h-14z"/></svg>
+
+    <svg class="fw fw1" viewBox="0 0 9 9" aria-hidden="true"><path fill="#D2442B" d="M4 0h1v1h-1z M1 1h1v1h-1z M4 1h1v1h-1z M7 1h1v1h-1z M2 2h1v1h-1z M4 2h1v1h-1z M6 2h1v1h-1z M3 3h3v1h-3z M0 4h4v1h-4z M5 4h4v1h-4z M3 5h3v1h-3z M2 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M1 7h1v1h-1z M4 7h1v1h-1z M7 7h1v1h-1z M4 8h1v1h-1z"/></svg>
+    <svg class="fw fw2" viewBox="0 0 9 9" aria-hidden="true"><path fill="#F2C14E" d="M4 0h1v1h-1z M1 1h1v1h-1z M4 1h1v1h-1z M7 1h1v1h-1z M2 2h1v1h-1z M4 2h1v1h-1z M6 2h1v1h-1z M3 3h3v1h-3z M0 4h4v1h-4z M5 4h4v1h-4z M3 5h3v1h-3z M2 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M1 7h1v1h-1z M4 7h1v1h-1z M7 7h1v1h-1z M4 8h1v1h-1z"/></svg>
+    <svg class="fw fw3" viewBox="0 0 9 9" aria-hidden="true"><path fill="#FFF9EE" d="M4 0h1v1h-1z M1 1h1v1h-1z M4 1h1v1h-1z M7 1h1v1h-1z M2 2h1v1h-1z M4 2h1v1h-1z M6 2h1v1h-1z M3 3h3v1h-3z M0 4h4v1h-4z M5 4h4v1h-4z M3 5h3v1h-3z M2 6h1v1h-1z M4 6h1v1h-1z M6 6h1v1h-1z M1 7h1v1h-1z M4 7h1v1h-1z M7 7h1v1h-1z M4 8h1v1h-1z"/></svg>
 
     <div class="hud">
       <span>LV.2027</span>
@@ -243,15 +266,29 @@ svg{shape-rendering:crispEdges}
     <div class="box done-box" id="doneBox" hidden>
       <h2>답장 보냈다!</h2>
       <p id="doneText"></p>
+      <p class="hint" id="doneHint"></p>
       <p class="note" id="demoNote" hidden>미리보기라 실제로 저장되진 않았어.</p>
       <div class="actions">
-        <button class="btn" id="restart" type="button">처음부터 다시</button>
+        <button class="btn" id="restart" type="button">양한테 돌아가기</button>
+      </div>
+    </div>
+
+    <div class="box ending" id="endingBox" hidden>
+      <p class="label">ALL CLEAR</p>
+      <h2>새해 복 많이 받아!</h2>
+      <p class="msg" id="endingText"></p>
+      <ul class="clear-list" id="clearList"></ul>
+      <p class="note" id="endingDemo" hidden>미리보기라 답장은 저장 안 됐어</p>
+      <p class="from" id="endingFrom"></p>
+      <div class="actions">
+        <button class="btn primary" id="goHome" type="button">처음 화면으로</button>
       </div>
     </div>
   </section>
 </main>
 
 <template id="heartTpl"><svg class="heart-pop" viewBox="0 0 7 7" aria-hidden="true"><path fill="#5E1C12" d="M1 0h2v1h-2z M4 0h2v1h-2z M0 1h1v1h-1z M3 1h1v1h-1z M6 1h1v1h-1z M0 2h1v1h-1z M6 2h1v1h-1z M0 3h1v1h-1z M6 3h1v1h-1z M1 4h1v1h-1z M5 4h1v1h-1z M2 5h1v1h-1z M4 5h1v1h-1z M3 6h1v1h-1z"/><path fill="#D2442B" d="M2 1h1v1h-1z M4 1h2v1h-2z M1 2h5v1h-5z M1 3h5v1h-5z M2 4h3v1h-3z M3 5h1v1h-1z"/><path fill="#EE7A5C" d="M1 1h1v1h-1z"/></svg></template>
+<template id="checkTpl"><svg viewBox="0 0 7 5" aria-hidden="true"><path fill="#4A9447" d="M6 0h1v1h-1z M5 1h2v1h-2z M0 2h1v1h-1z M4 2h2v1h-2z M0 3h2v1h-2z M3 3h2v1h-2z M1 4h3v1h-3z"/></svg></template>
 <template id="envelopeTpl"><svg viewBox="0 0 9 7" aria-hidden="true"><path d="M0 0h9v1h-9z M0 6h9v1h-9z M0 1h1v5h-1z M8 1h1v5h-1z M1 1h1v1h-1z M7 1h1v1h-1z M2 2h1v1h-1z M6 2h1v1h-1z M3 3h1v1h-1z M5 3h1v1h-1z M4 4h1v1h-1z"/></svg></template>
 
 <script src="config.js"></script>
@@ -312,12 +349,21 @@ svg{shape-rendering:crispEdges}
 
   const $ = (id) => document.getElementById(id);
   const stage = $('stage'), lineEl = $('line'), liveEl = $('live'), menuEl = $('menu'), nextBtn = $('next');
-  const dialog = $('dialog'), letter = $('letter'), form = $('replyForm'), doneBox = $('doneBox');
+  const dialog = $('dialog'), letter = $('letter'), form = $('replyForm'), doneBox = $('doneBox'), endingBox = $('endingBox');
   const sheepBtn = $('sheep'), sheepSvg = $('sheepSvg'), sheepWrap = $('sheepWrap'), bang = $('bang'), hp = $('hp');
   const nameEl = $('name'), msgEl = $('msg'), countEl = $('count'), errEl = $('formError'), sendBtn = $('send');
   const codeForm = $('codeForm'), codeInput = $('codeInput'), codeBtn = $('codeBtn'), codeErr = $('codeError');
 
-  const state = { mode: 'code', queue: [], after: null, done: new Set(), letterReady: false, fortune: null, pets: 0, letter: null, code: null };
+  const state = { mode: 'code', queue: [], after: null, done: new Set(), letterReady: false, fortune: null, pets: 0, letter: null, code: null, replied: false };
+
+  const ACTIVITIES = [
+    { key: 'bless', label: '복 받기' },
+    { key: 'pet', label: '쓰다듬기' },
+    { key: 'wish', label: '소원 빌기' },
+    { key: 'run', label: '도망가기' },
+  ];
+  const remaining = () => ACTIVITIES.filter((a) => !state.done.has(a.key));
+  const allClear = () => state.replied && remaining().length === 0;
 
   /* ---------- 화면 전환 ---------- */
   function setMode(mode) {
@@ -329,6 +375,7 @@ svg{shape-rendering:crispEdges}
     letter.hidden = mode !== 'letter';
     form.hidden = mode !== 'reply';
     doneBox.hidden = mode !== 'done';
+    endingBox.hidden = mode !== 'ending';
     bang.hidden = !(mode === 'talk' || mode === 'menu' || mode === 'pet');
     sheepBtn.setAttribute('aria-disabled', mode === 'pet' ? 'false' : 'true');
     $('panel').scrollTop = 0;
@@ -391,11 +438,11 @@ svg{shape-rendering:crispEdges}
   sheepSvg.addEventListener('animationend', () => sheepSvg.classList.remove('hop'));
 
   function popHeart() {
-    if (reduceMotion.matches) return;
     const heart = $('heartTpl').content.firstElementChild.cloneNode(true);
     heart.style.left = (20 + Math.random() * 50) + '%';
     heart.style.top = (Math.random() * 20) + '%';
     heart.addEventListener('animationend', () => heart.remove());
+    setTimeout(() => heart.remove(), reduceMotion.matches ? 700 : 1200); // 동작 줄이기가 켜져 있으면 움직이지 않고 잠깐 떴다 사라짐
     sheepWrap.appendChild(heart);
   }
 
@@ -499,6 +546,11 @@ svg{shape-rendering:crispEdges}
 
   function complete(key) {
     state.done.add(key);
+    if (allClear()) {
+      hop();
+      say(['이제 진짜 다 해 봤다!'], showEnding);
+      return;
+    }
     if (!state.letterReady) {
       state.letterReady = true;
       hop();
@@ -549,7 +601,7 @@ svg{shape-rendering:crispEdges}
   }
 
   function run() {
-    say(['도망칠 수 없다!', '이미 2027년이 시작됐거든'], () => { state.done.add('run'); openMenu(); });
+    say(['도망칠 수 없다!', '이미 2027년이 시작됐거든'], () => complete('run'));
   }
 
   function openLetter() {
@@ -622,12 +674,57 @@ svg{shape-rendering:crispEdges}
   }
 
   function showDone() {
+    state.replied = true;
+    if (allClear()) { showEnding(); return; }
     setMode('done');
     $('doneText').textContent = CALL + '한테 잘 갔어. 고마워!';
+    const left = remaining().map((a) => a.label);
+    $('doneHint').textContent = '아직 안 해 본 거: ' + left.join(', ');
     $('demoNote').hidden = CONFIGURED;
     hop();
     popHeart();
     popHeart();
+  }
+
+  /* ---------- 다 해 봤을 때: 마무리 화면 ---------- */
+  function vocative(name) {
+    const c = name.charCodeAt(name.length - 1);
+    const hangul = c >= 0xAC00 && c <= 0xD7A3;
+    return name + (hangul ? (hasJong(name) ? '아' : '야') : '');
+  }
+
+  function showEnding() {
+    setMode('ending');
+    const name = state.letter ? state.letter.to_name : '';
+    $('endingText').textContent = (name ? vocative(name) + ', ' : '') + '끝까지 다 해 줘서 고마워!\n2027년에도 잘 부탁해';
+    const items = [
+      '복 받기',
+      '쓰다듬기',
+      '소원 빌기' + (state.fortune ? ' (' + state.fortune.word + ')' : ''),
+      '도망가기 (실패)',
+      '편지 읽기',
+      '답장 보내기',
+    ];
+    $('clearList').replaceChildren(...items.map((label) => {
+      const li = document.createElement('li');
+      li.appendChild($('checkTpl').content.firstElementChild.cloneNode(true));
+      li.appendChild(document.createTextNode(label));
+      return li;
+    }));
+    $('endingDemo').hidden = CONFIGURED;
+    $('endingFrom').textContent = 'from. ' + FROM;
+    popHeart();
+    popHeart();
+    popHeart();
+  }
+
+  function goHome(e) {
+    e.stopPropagation();
+    state.done = new Set();
+    state.letterReady = false;
+    state.replied = false;
+    state.pets = 0;
+    showTitle();
   }
 
   /* ---------- 이벤트 ---------- */
@@ -639,7 +736,8 @@ svg{shape-rendering:crispEdges}
   $('toReply').addEventListener('click', openReply);
   $('backToMenu').addEventListener('click', openMenu);
   $('cancelReply').addEventListener('click', openLetter);
-  $('restart').addEventListener('click', (e) => { e.stopPropagation(); showTitle(); });
+  $('restart').addEventListener('click', (e) => { e.stopPropagation(); openMenu(); });
+  $('goHome').addEventListener('click', goHome);
   msgEl.addEventListener('input', () => { countEl.textContent = String(Array.from(msgEl.value).length); });
   form.addEventListener('submit', send);
   codeForm.addEventListener('submit', (e) => { e.preventDefault(); tryCode(codeInput.value); });
