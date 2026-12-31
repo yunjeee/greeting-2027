@@ -71,6 +71,10 @@ svg{shape-rendering:crispEdges}
 .sheep-wrap.run-out #sheepSvg,.sheep-wrap.run-in #sheepSvg{animation:hop .3s steps(3) infinite}
 @keyframes run-out{to{left:160%}}
 @keyframes run-in{from{left:-70%}}
+.sheep-wrap.fade-out{animation:fade-out .6s steps(4) forwards}
+.sheep-wrap.fade-in{animation:fade-in .6s steps(4)}
+@keyframes fade-out{to{opacity:0}}
+@keyframes fade-in{from{opacity:0}}
 .hand{position:absolute;width:45px;height:40px;margin:-20px 0 0 -22px;pointer-events:none;z-index:3;filter:drop-shadow(1px 1px 0 rgba(42,33,28,.3))}
 .stage[data-mode="pet"] .sheep-btn{touch-action:none}
 
@@ -651,8 +655,17 @@ svg{shape-rendering:crispEdges}
       await playClass(sheepWrap, 'run-in', 900);
       sheepWrap.classList.remove('run-in');
     } else {
-      await wait(400);
+      // 동작 줄이기 켠 폰: 옆으로 뛰는 대신 제자리에서 사라졌다 나타남
+      await wait(350);
+      await playClass(sheepWrap, 'fade-out', 600);
+      sheepWrap.style.visibility = 'hidden';
+      sheepWrap.classList.remove('fade-out');
+      setLine('...');
+      await wait(700);
       showMouthLetter(true);
+      sheepWrap.style.visibility = '';
+      await playClass(sheepWrap, 'fade-in', 600);
+      sheepWrap.classList.remove('fade-in');
     }
     hop();
     say(['어? 양이 뭘 물고 왔는데?', CALL + '가 보낸 편지 같아\n메뉴에서 열어봐'], openMenu);
