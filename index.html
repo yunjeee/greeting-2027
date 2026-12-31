@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#8FCBEA">
 <meta property="og:type" content="website">
 <meta property="og:title" content="윤지가 보낸 2027 연하장">
-<meta property="og:description" content="야생의 붉은 양이 나타났다!">
+<meta property="og:description" content="양이랑 놀다 보면 편지가 나와! 윤지가 직접 만든 새해 연하장">
 <!-- 배포한 뒤 아래 주소를 og-image.png의 전체 주소로 바꿔 주세요 (README 5단계) -->
 <meta property="og:image" content="https://yunjeee.github.io/greeting-2027/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
@@ -331,6 +331,7 @@ svg{shape-rendering:crispEdges}
       <p class="note" id="endingDemo" hidden>미리보기라 답장은 저장 안 됐어</p>
       <p class="from" id="endingFrom"></p>
       <div class="actions">
+        <button class="btn" id="endingReply" type="button" hidden>답장 쓰기</button>
         <button class="btn primary" id="goHome" type="button">처음 화면으로</button>
       </div>
     </div>
@@ -413,7 +414,7 @@ svg{shape-rendering:crispEdges}
     { key: 'run', label: '도망가기' },
   ];
   const remaining = () => ACTIVITIES.filter((a) => !state.done.has(a.key));
-  const allClear = () => state.replied && remaining().length === 0;
+  const allClear = () => state.envelopeOpened && remaining().length === 0;
 
   /* ---------- 화면 전환 ---------- */
   function setMode(mode) {
@@ -787,6 +788,7 @@ svg{shape-rendering:crispEdges}
     ps.hidden = !psText;
     ps.textContent = psText ? 'P.S. ' + psText : '';
     $('letterFrom').textContent = 'from. ' + FROM;
+    $('backToMenu').textContent = remaining().length === 0 ? '편지 닫기' : '양이랑 더 놀기';
     letter.classList.remove('rise');
     if (animate) { void letter.getBoundingClientRect(); letter.classList.add('rise'); }
     letter.focus({ preventScroll: true });
@@ -865,9 +867,9 @@ svg{shape-rendering:crispEdges}
 
   function showEnding() {
     setMode('ending');
-    const name = state.letter ? state.letter.to_name : '';
-    $('endingText').textContent = (name ? vocative(name) + ', ' : '') + '끝까지 다 해 줘서 고마워!\n2027년에도 잘 부탁해';
-    $('endingDemo').hidden = CONFIGURED;
+    $('endingText').textContent = '행운 가득한 2027년 보내';
+    $('endingDemo').hidden = CONFIGURED || !state.replied;
+    $('endingReply').hidden = state.replied;
     $('endingFrom').textContent = 'from. ' + FROM;
     if (reduceMotion.matches) bounce();
     else { popHeart(); popHeart(); popHeart(); }
@@ -894,7 +896,12 @@ svg{shape-rendering:crispEdges}
     if (state.mode === 'pet') { e.stopPropagation(); addPet('tap'); }
   });
   $('toReply').addEventListener('click', openReply);
-  $('backToMenu').addEventListener('click', openMenu);
+  $('backToMenu').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (allClear()) { hop(); say(['이제 진짜 다 해 봤다!'], showEnding); }
+    else openMenu();
+  });
+  $('endingReply').addEventListener('click', (e) => { e.stopPropagation(); openReply(); });
   $('cancelReply').addEventListener('click', openLetter);
   $('envelopeBtn').addEventListener('click', (e) => { e.stopPropagation(); state.envelopeOpened = true; showMouthLetter(false); showCard(true); });
   $('restart').addEventListener('click', (e) => { e.stopPropagation(); openMenu(); });
