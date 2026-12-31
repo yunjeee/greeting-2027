@@ -65,6 +65,12 @@ svg{shape-rendering:crispEdges}
 .bang{position:absolute;left:80%;top:-22%;width:30px;height:40px;display:flex;align-items:center;justify-content:center;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-weight:700;font-size:24px;line-height:1;color:var(--red)}
 .heart-pop{position:absolute;width:21px;height:21px;pointer-events:none}
 #sheepSvg{transform-origin:50% 100%}
+.mouth-letter{position:absolute;left:81%;top:46%;width:24%;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(1px 1px 0 rgba(42,33,28,.3))}
+.sheep-wrap.run-out{animation:run-out .7s steps(7) forwards}
+.sheep-wrap.run-in{animation:run-in .9s steps(9)}
+.sheep-wrap.run-out #sheepSvg,.sheep-wrap.run-in #sheepSvg{animation:hop .3s steps(3) infinite}
+@keyframes run-out{to{left:160%}}
+@keyframes run-in{from{left:-70%}}
 .hand{position:absolute;width:45px;height:40px;margin:-20px 0 0 -22px;pointer-events:none;z-index:3;filter:drop-shadow(1px 1px 0 rgba(42,33,28,.3))}
 .stage[data-mode="pet"] .sheep-btn{touch-action:none}
 
@@ -222,6 +228,7 @@ svg{shape-rendering:crispEdges}
 
     <div class="sheep-wrap" id="sheepWrap">
       <div class="bang" id="bang" aria-hidden="true" hidden>!</div>
+      <svg class="mouth-letter" id="mouthLetter" viewBox="0 0 8 6" aria-hidden="true" hidden><path fill="#FFF9EE" d="M2 1h4v1h-4z M1 2h1v1h-1z M3 2h2v1h-2z M6 2h1v1h-1z M1 3h2v1h-2z M5 3h2v1h-2z M1 4h6v1h-6z"/><path fill="#CDB28A" d="M1 1h1v1h-1z M6 1h1v1h-1z M2 2h1v1h-1z M5 2h1v1h-1z"/><path fill="#D2442B" d="M3 3h2v1h-2z"/><path fill="#2A211C" d="M0 0h8v1h-8z M0 1h1v1h-1z M7 1h1v1h-1z M0 2h1v1h-1z M7 2h1v1h-1z M0 3h1v1h-1z M7 3h1v1h-1z M0 4h1v1h-1z M7 4h1v1h-1z M0 5h8v1h-8z"/></svg>
       <svg class="hand" id="hand" viewBox="0 0 9 8" aria-hidden="true" hidden><path fill="#FFF9EE" d="M2 1h3v1h-3z M2 2h3v1h-3z M2 3h3v1h-3z M7 3h1v1h-1z M2 4h6v1h-6z M2 5h5v1h-5z M3 6h3v1h-3z"/><path fill="#2A211C" d="M2 0h3v1h-3z M1 1h1v1h-1z M5 1h1v1h-1z M1 2h1v1h-1z M5 2h1v1h-1z M7 2h1v1h-1z M1 3h1v1h-1z M5 3h2v1h-2z M8 3h1v1h-1z M1 4h1v1h-1z M8 4h1v1h-1z M1 5h1v1h-1z M7 5h1v1h-1z M2 6h1v1h-1z M6 6h1v1h-1z M3 7h3v1h-3z"/></svg>
       <button class="sheep-btn" id="sheep" type="button" aria-label="양 쓰다듬기" aria-disabled="true">
         <svg id="sheepSvg" viewBox="0 0 25 15" aria-hidden="true"><path fill="#5E1C12" d="M3 0h3v1h-3z M8 0h3v1h-3z M12 0h3v1h-3z M2 1h1v1h-1z M6 1h2v1h-2z M11 1h1v1h-1z M15 1h1v1h-1z M17 1h4v1h-4z M1 2h1v1h-1z M16 2h1v1h-1z M21 2h1v1h-1z M0 3h1v1h-1z M16 3h1v1h-1z M0 4h1v1h-1z M0 5h1v1h-1z M0 6h1v1h-1z M0 7h1v1h-1z M0 8h1v1h-1z M16 8h1v1h-1z M1 9h1v1h-1z M16 9h1v1h-1z M2 10h1v1h-1z M8 10h1v1h-1z M16 10h1v1h-1z M2 11h6v1h-6z M9 11h7v1h-7z"/><path fill="#D2442B" d="M3 2h13v1h-13z M19 2h2v1h-2z M2 3h14v1h-14z M1 4h15v1h-15z M1 5h14v1h-14z M1 6h13v1h-13z M1 7h15v1h-15z M2 8h13v1h-13z M4 9h10v1h-10z"/><path fill="#EE7A5C" d="M3 1h3v1h-3z M8 1h3v1h-3z M12 1h3v1h-3z M2 2h1v1h-1z M17 2h2v1h-2z M1 3h1v1h-1z"/><path fill="#A8321E" d="M1 8h1v1h-1z M15 8h1v1h-1z M2 9h2v1h-2z M14 9h2v1h-2z M3 10h5v1h-5z M9 10h7v1h-7z"/><path fill="#2A211C" d="M17 3h5v1h-5z M16 4h7v1h-7z M15 5h6v1h-6z M22 5h2v1h-2z M14 6h10v1h-10z M16 7h6v1h-6z M23 7h1v1h-1z M17 8h6v1h-6z M17 9h4v1h-4z M3 12h2v1h-2z M6 12h2v1h-2z M11 12h2v1h-2z M14 12h2v1h-2z M3 13h2v1h-2z M6 13h2v1h-2z M11 13h2v1h-2z M14 13h2v1h-2z"/><path fill="#FFFFFF" class="eye" d="M21 5h1v1h-1z"/><path fill="#F4A3A0" d="M22 7h1v1h-1z"/><path fill="#4A3A33" d="M3 14h2v1h-2z M6 14h2v1h-2z M11 14h2v1h-2z M14 14h2v1h-2z"/></svg>
@@ -412,7 +419,7 @@ svg{shape-rendering:crispEdges}
   function setMode(mode) {
     state.mode = mode;
     stage.dataset.mode = mode;
-    const talking = mode === 'code' || mode === 'title' || mode === 'talk' || mode === 'menu' || mode === 'pet';
+    const talking = mode === 'code' || mode === 'title' || mode === 'talk' || mode === 'menu' || mode === 'pet' || mode === 'busy';
     codeForm.hidden = mode !== 'code';
     dialog.hidden = !talking;
     letter.hidden = mode !== 'letter';
@@ -611,6 +618,45 @@ svg{shape-rendering:crispEdges}
     menuEl.hidden = false;
   }
 
+  /* ---------- 양이 편지를 물어 오는 장면 ---------- */
+  const mouthLetter = $('mouthLetter');
+  const showMouthLetter = (on) => { if (on) mouthLetter.removeAttribute('hidden'); else mouthLetter.setAttribute('hidden', ''); };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  function playClass(el, cls, ms) {
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = () => { if (done) return; done = true; el.removeEventListener('animationend', onEnd); resolve(); };
+      const onEnd = (e) => { if (e.target === el) finish(); };
+      el.addEventListener('animationend', onEnd);
+      el.classList.add(cls);
+      setTimeout(finish, ms + 150);
+    });
+  }
+
+  async function fetchLetterScene() {
+    setMode('busy');
+    menuEl.hidden = true;
+    nextBtn.hidden = true;
+    setLine('양이 갑자기 어디론가 뛰어간다!');
+    if (!reduceMotion.matches) {
+      await wait(350);
+      await playClass(sheepWrap, 'run-out', 700);
+      sheepWrap.style.visibility = 'hidden';
+      sheepWrap.classList.remove('run-out');
+      setLine('...');
+      await wait(700);
+      showMouthLetter(true);
+      sheepWrap.style.visibility = '';
+      await playClass(sheepWrap, 'run-in', 900);
+      sheepWrap.classList.remove('run-in');
+    } else {
+      await wait(400);
+      showMouthLetter(true);
+    }
+    hop();
+    say(['어? 양이 뭘 물고 왔는데?', CALL + '가 보낸 편지 같아\n메뉴에서 열어봐'], openMenu);
+  }
+
   function complete(key) {
     state.done.add(key);
     if (allClear()) {
@@ -620,8 +666,7 @@ svg{shape-rendering:crispEdges}
     }
     if (!state.letterReady) {
       state.letterReady = true;
-      hop();
-      say(['어? 양이 뭘 물고 왔는데?', CALL + '가 보낸 편지 같아\n메뉴에서 열어봐'], openMenu);
+      fetchLetterScene();
     } else {
       openMenu();
     }
@@ -835,6 +880,7 @@ svg{shape-rendering:crispEdges}
     state.replied = false;
     state.pets = 0;
     state.envelopeOpened = false;
+    showMouthLetter(false);
     showTitle();
   }
 
@@ -850,7 +896,7 @@ svg{shape-rendering:crispEdges}
   $('toReply').addEventListener('click', openReply);
   $('backToMenu').addEventListener('click', openMenu);
   $('cancelReply').addEventListener('click', openLetter);
-  $('envelopeBtn').addEventListener('click', (e) => { e.stopPropagation(); state.envelopeOpened = true; showCard(true); });
+  $('envelopeBtn').addEventListener('click', (e) => { e.stopPropagation(); state.envelopeOpened = true; showMouthLetter(false); showCard(true); });
   $('restart').addEventListener('click', (e) => { e.stopPropagation(); openMenu(); });
   $('goHome').addEventListener('click', goHome);
   msgEl.addEventListener('input', () => { countEl.textContent = String(Array.from(msgEl.value).length); });
