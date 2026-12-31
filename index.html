@@ -64,6 +64,9 @@ svg{shape-rendering:crispEdges}
 .sheep-btn:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
 .bang{position:absolute;left:80%;top:-22%;width:30px;height:40px;display:flex;align-items:center;justify-content:center;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-weight:700;font-size:24px;line-height:1;color:var(--red)}
 .heart-pop{position:absolute;width:21px;height:21px;pointer-events:none}
+#sheepSvg{transform-origin:50% 100%}
+.hand{position:absolute;width:45px;height:40px;margin:-20px 0 0 -22px;pointer-events:none;z-index:3;filter:drop-shadow(1px 1px 0 rgba(42,33,28,.3))}
+.stage[data-mode="pet"] .sheep-btn{touch-action:none}
 
 .ground{position:relative;z-index:2;flex:none;height:36px;margin-top:-12px;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAYAAAADFL+5AAABDUlEQVR42s2SvUoDURCFvyyptlgWRMQqhUTIkyjaCFrtO2yZ50ijL7OtTxBSLBi8kOJyERFChNh5LWTW8e4Pq1H0VGdmz5w5d1j4b5gtph7Ae++F99ELny2m/mV+5ds0YT8Km8ZZAM5vTiveZWacrXrGWYyzXN4+N3qG88ZZIoC8yD6ZttV5kXkxy4vMS78pqJ7R+lA76HPm38SwKf1XcH/3xNHx3rfno11fsMvyHwnQdZk+3wZn1yd/+w9clK9VcXiwj3t4rHFdrzdb0iQGqPHJeARAuVyRJnHNQ/TrzRaANIkZinm5XAEfYjERiJHuaUzGo2pGNHq5fojeE4lQJ+ta9G5Q14TXagsZat4AHMClbJhZdTkAAAAASUVORK5CYII=") left top/96px 36px repeat-x;image-rendering:pixelated}
 .panel{flex:none;display:flex;flex-direction:column;min-height:clamp(270px,42%,380px);max-height:74%;overflow-y:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom));background:#9A6B45 url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAABgklEQVR42q1WvW4CMQwOVoaKSieEdDploVOHTmzwBDwNb8RTVOrSV2i3Th06wRKdTkKIgZnBwqTOr3N4uoTw2f782clkt92YrrX9oG7GliV2Ol/wY9ZM2SYopRhcCbrpWvbB0HE5a6ZaCe0W7OBGw6DxDG6KHTCs7Blw3RKVFeZy5Zr2k/KXItI4RUEBFELHDruBailcYUKECT56RTFifwnLtCKhBL2AnmMaqI79Xw2oX0TiKUxXV4uHNQEbMBjr2+uLfohyCJ04wFhtP0BJN4oY40VOzFH0h2Ws9q2ziVOyhZ3FDCrmFxOoT4urXUjgpm8eH3e5Xi3XKxQP/TTZbTei2ZKwgz02z0/spM7ew4XNEeMTYmyIZHM6X37/9jIViR4W/mPiPq5HDmpWXoImHF09qN1IP94/F2buq9Z0LaRJT1TCBVqYeTAb2w95mUrtYI9uNqOmKUb68/XtbmI2lJwe01yM+qhM/ROF1WbBBkN8/LOFQsTpACW3efZmD74csFWvIADsUTibStAAAAAASUVORK5CYII=") left top/96px 96px repeat;image-rendering:pixelated}
@@ -149,11 +152,16 @@ svg{shape-rendering:crispEdges}
 @keyframes drift{to{transform:translateX(12px)}}
 @keyframes burst{0%{transform:scale(.3);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
 .hop{animation:hop .36s steps(3)}
+.bounce{animation:hop .42s steps(3) 5}
+.squish{animation:squish .28s steps(2)}
+@keyframes squish{50%{transform:scale(1.04,.93)}}
+@keyframes squish-small{50%{transform:scale(1.02,.97)}}
 .heart-pop{animation:pop .8s steps(4) forwards}
 @keyframes hop-small{50%{transform:translateY(-7%)}}
 @keyframes pop-small{to{transform:translateY(-36px);opacity:0}}
 @media (prefers-reduced-motion:reduce){
-  .hop{animation-name:hop-small}
+  .hop,.bounce{animation-name:hop-small}
+  .squish{animation-name:squish-small}
   .heart-pop{animation-name:pop-small}
 }
 @media (prefers-reduced-motion:no-preference){
@@ -199,6 +207,7 @@ svg{shape-rendering:crispEdges}
 
     <div class="sheep-wrap" id="sheepWrap">
       <div class="bang" id="bang" aria-hidden="true" hidden>!</div>
+      <svg class="hand" id="hand" viewBox="0 0 9 8" aria-hidden="true" hidden><path fill="#FFF9EE" d="M2 1h3v1h-3z M2 2h3v1h-3z M2 3h3v1h-3z M7 3h1v1h-1z M2 4h6v1h-6z M2 5h5v1h-5z M3 6h3v1h-3z"/><path fill="#2A211C" d="M2 0h3v1h-3z M1 1h1v1h-1z M5 1h1v1h-1z M1 2h1v1h-1z M5 2h1v1h-1z M7 2h1v1h-1z M1 3h1v1h-1z M5 3h2v1h-2z M8 3h1v1h-1z M1 4h1v1h-1z M8 4h1v1h-1z M1 5h1v1h-1z M7 5h1v1h-1z M2 6h1v1h-1z M6 6h1v1h-1z M3 7h3v1h-3z"/></svg>
       <button class="sheep-btn" id="sheep" type="button" aria-label="양 쓰다듬기" aria-disabled="true">
         <svg id="sheepSvg" viewBox="0 0 25 15" aria-hidden="true"><path fill="#5E1C12" d="M3 0h3v1h-3z M8 0h3v1h-3z M12 0h3v1h-3z M2 1h1v1h-1z M6 1h2v1h-2z M11 1h1v1h-1z M15 1h1v1h-1z M17 1h4v1h-4z M1 2h1v1h-1z M16 2h1v1h-1z M21 2h1v1h-1z M0 3h1v1h-1z M16 3h1v1h-1z M0 4h1v1h-1z M0 5h1v1h-1z M0 6h1v1h-1z M0 7h1v1h-1z M0 8h1v1h-1z M16 8h1v1h-1z M1 9h1v1h-1z M16 9h1v1h-1z M2 10h1v1h-1z M8 10h1v1h-1z M16 10h1v1h-1z M2 11h6v1h-6z M9 11h7v1h-7z"/><path fill="#D2442B" d="M3 2h13v1h-13z M19 2h2v1h-2z M2 3h14v1h-14z M1 4h15v1h-15z M1 5h14v1h-14z M1 6h13v1h-13z M1 7h15v1h-15z M2 8h13v1h-13z M4 9h10v1h-10z"/><path fill="#EE7A5C" d="M3 1h3v1h-3z M8 1h3v1h-3z M12 1h3v1h-3z M2 2h1v1h-1z M17 2h2v1h-2z M1 3h1v1h-1z"/><path fill="#A8321E" d="M1 8h1v1h-1z M15 8h1v1h-1z M2 9h2v1h-2z M14 9h2v1h-2z M3 10h5v1h-5z M9 10h7v1h-7z"/><path fill="#2A211C" d="M17 3h5v1h-5z M16 4h7v1h-7z M15 5h6v1h-6z M22 5h2v1h-2z M14 6h10v1h-10z M16 7h6v1h-6z M23 7h1v1h-1z M17 8h6v1h-6z M17 9h4v1h-4z M3 12h2v1h-2z M6 12h2v1h-2z M11 12h2v1h-2z M14 12h2v1h-2z M3 13h2v1h-2z M6 13h2v1h-2z M11 13h2v1h-2z M14 13h2v1h-2z"/><path fill="#FFFFFF" class="eye" d="M21 5h1v1h-1z"/><path fill="#F4A3A0" d="M22 7h1v1h-1z"/><path fill="#4A3A33" d="M3 14h2v1h-2z M6 14h2v1h-2z M11 14h2v1h-2z M14 14h2v1h-2z"/></svg>
       </button>
@@ -424,11 +433,20 @@ svg{shape-rendering:crispEdges}
     nextBtn.hidden = false;
     state.queue = lines.slice();
     state.after = then || null;
-    typeLine(state.queue.shift());
+    showItem(state.queue.shift());
+  }
+  // 대사는 글자만 있어도 되고, { text, fx }로 쓰면 그 줄이 나올 때 fx가 같이 실행돼요
+  function showItem(item) {
+    if (item && typeof item === 'object') {
+      if (item.fx) item.fx();
+      typeLine(item.text);
+    } else {
+      typeLine(item);
+    }
   }
   function advance() {
     if (typingTimer) { finishTyping(); return; }
-    if (state.queue.length) { typeLine(state.queue.shift()); return; }
+    if (state.queue.length) { showItem(state.queue.shift()); return; }
     const then = state.after;
     state.after = null;
     if (then) then();
@@ -440,7 +458,22 @@ svg{shape-rendering:crispEdges}
     void sheepSvg.getBoundingClientRect();
     sheepSvg.classList.add('hop');
   }
-  sheepSvg.addEventListener('animationend', () => sheepSvg.classList.remove('hop'));
+  sheepSvg.addEventListener('animationend', () => sheepSvg.classList.remove('hop', 'bounce', 'squish'));
+
+  function squish() {
+    if (sheepSvg.classList.contains('bounce')) return;
+    sheepSvg.classList.remove('hop', 'squish');
+    void sheepSvg.getBoundingClientRect();
+    sheepSvg.classList.add('squish');
+  }
+
+  // 여러 번 방방 뛰기 (하트도 같이)
+  function bounce() {
+    sheepSvg.classList.remove('hop', 'bounce');
+    void sheepSvg.getBoundingClientRect();
+    sheepSvg.classList.add('bounce');
+    for (let i = 0; i < 5; i += 1) setTimeout(popHeart, i * 400);
+  }
 
   function popHeart() {
     const heart = $('heartTpl').content.firstElementChild.cloneNode(true);
@@ -571,28 +604,77 @@ svg{shape-rendering:crispEdges}
     say(['양이 복을 한가득 줬다!', '행운 +100\n건강 +100\n잔고는... 알아서 올려야 한대'], () => complete('bless'));
   }
 
+  const PET_GOAL = 5;
+  const petLine = () => '양을 톡톡 누르거나 복복 쓰다듬어줘\n(' + state.pets + '/' + PET_GOAL + ')';
+
   function play() {
     say(['양이 쓰다듬어 달라고 머리를 들이민다'], () => {
       setMode('pet');
       state.pets = 0;
-      setLine('양을 톡톡 눌러줘\n(0/5)');
+      setLine(petLine());
       nextBtn.hidden = true;
       menuEl.hidden = true;
     });
   }
 
-  function pet(e) {
-    e.stopPropagation();
+  // 탭 한 번, 또는 문지른 거리 한 번마다 1씩
+  function addPet(kind) {
     if (state.mode !== 'pet') return;
     state.pets += 1;
-    hop();
+    if (kind === 'rub') squish(); else hop();
     popHeart();
-    if (state.pets >= 5) {
-      say(['양이랑 친해졌다!', '기분 좋아서 방방 뛰는 중'], () => complete('pet'));
+    if (state.pets >= PET_GOAL) {
+      endRub();
+      say(['양이랑 친해졌다!', { text: '기분 좋아서 방방 뛰는 중', fx: bounce }], () => complete('pet'));
     } else {
-      setLine('양을 톡톡 눌러줘\n(' + state.pets + '/5)');
+      setLine(petLine());
     }
   }
+
+  /* ---------- 복복 쓰다듬기 (드래그) ---------- */
+  const hand = $('hand');
+  const RUB_STEP = 70; // 이만큼(px) 문지르면 한 번 쓰다듬은 걸로
+  let rub = null;
+  let suppressClick = false;
+
+  function moveHand(e) {
+    const r = sheepWrap.getBoundingClientRect();
+    hand.style.left = (e.clientX - r.left) + 'px';
+    hand.style.top = (e.clientY - r.top) + 'px';
+    hand.removeAttribute('hidden'); // SVG에는 .hidden 속성이 없어서 직접 지움
+  }
+  function endRub() {
+    if (rub && rub.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 400);
+    }
+    rub = null;
+    hand.setAttribute('hidden', '');
+  }
+  sheepBtn.addEventListener('pointerdown', (e) => {
+    suppressClick = false;
+    if (state.mode !== 'pet') return;
+    rub = { x: e.clientX, y: e.clientY, dist: 0, travelled: 0, moved: false };
+    try { sheepBtn.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+  });
+  sheepBtn.addEventListener('pointermove', (e) => {
+    if (!rub || state.mode !== 'pet') return;
+    const d = Math.hypot(e.clientX - rub.x, e.clientY - rub.y);
+    rub.x = e.clientX;
+    rub.y = e.clientY;
+    rub.travelled += d;
+    if (!rub.moved && rub.travelled > 12) rub.moved = true;
+    if (!rub.moved) return;
+    moveHand(e);
+    rub.dist += d;
+    if (rub.dist >= RUB_STEP) {
+      rub.dist -= RUB_STEP;
+      addPet('rub');
+    }
+  });
+  sheepBtn.addEventListener('pointerup', endRub);
+  sheepBtn.addEventListener('pointercancel', endRub);
+  sheepBtn.addEventListener('lostpointercapture', endRub);
 
   function wish() {
     const first = !state.fortune;
@@ -718,9 +800,8 @@ svg{shape-rendering:crispEdges}
     }));
     $('endingDemo').hidden = CONFIGURED;
     $('endingFrom').textContent = 'from. ' + FROM;
-    popHeart();
-    popHeart();
-    popHeart();
+    if (reduceMotion.matches) bounce();
+    else { popHeart(); popHeart(); popHeart(); }
   }
 
   function goHome(e) {
@@ -737,7 +818,10 @@ svg{shape-rendering:crispEdges}
     if (state.mode === 'title') start();
     else if (state.mode === 'talk') advance();
   });
-  sheepBtn.addEventListener('click', (e) => { if (state.mode === 'pet') pet(e); });
+  sheepBtn.addEventListener('click', (e) => {
+    if (suppressClick) { suppressClick = false; e.stopPropagation(); return; } // 문지르고 뗀 건 탭으로 안 셈
+    if (state.mode === 'pet') { e.stopPropagation(); addPet('tap'); }
+  });
   $('toReply').addEventListener('click', openReply);
   $('backToMenu').addEventListener('click', openMenu);
   $('cancelReply').addEventListener('click', openLetter);
