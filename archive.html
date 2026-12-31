@@ -47,7 +47,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
 .card .name{font-weight:700;word-break:break-all}
 .card .date{display:block;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted);margin-top:2px}
 .card .text{margin:0;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;min-height:32px}
+.card .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 8px;margin-top:12px;min-height:32px}
 .card .keyword{padding:0 2px;border:9px solid transparent;border-image:var(--f-tile-on) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--red-dark)}
 .card .del{margin-left:auto;min-height:36px;padding:0 4px;border:9px solid transparent;border-image:var(--f-tile) 3 fill / 9px stretch;background:none;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted);cursor:pointer}
 .card .del:hover{color:var(--ink)}
@@ -83,6 +83,19 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
 .card .mini:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
 .card .chips{display:flex;flex-wrap:wrap;gap:6px}
 .card .from-letter{padding:0 2px;border:9px solid transparent;border-image:var(--f-tile) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{min-height:44px;padding:0 6px;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;background:none;color:var(--ink);font-family:'Galmuri11',sans-serif;font-size:12px;cursor:pointer;filter:drop-shadow(2px 2px 0 rgba(42,33,28,.35))}
+.seg button[aria-pressed="true"]{border-image-source:var(--f-btn-primary);color:var(--cream)}
+.seg button:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
+.help{margin:0 0 12px;font-family:'Galmuri11',sans-serif;font-size:12px;line-height:1.8;color:var(--muted)}
+.help code{font-family:inherit;color:var(--red-dark)}
+.bulk-preview{margin:0 0 10px;padding:6px 4px;border:9px solid transparent;border-image:var(--f-tile) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.bulk-preview .warn{color:var(--red-dark)}
+.send-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:0 14px;align-items:end;max-width:none;margin:0 0 18px}
+.send-tools .field{margin:0}
+.send-tools .btn{margin-bottom:2px}
+@media (max-width:720px){.send-tools{grid-template-columns:1fr}.send-tools .btn{margin-top:10px}}
+.card .copied{padding:0 2px;border:9px solid transparent;border-image:var(--f-tile-on) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--red-dark)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:2px 8px;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;filter:drop-shadow(2px 2px 0 rgba(42,33,28,.35))}
 </style>
 </head>
@@ -139,6 +152,33 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     </section>
 
     <section id="panelLetters" role="tabpanel" aria-labelledby="tabLetters" hidden>
+      <div class="seg" role="group" aria-label="편지 쓰는 방법">
+        <button type="button" id="modeOne" aria-pressed="true">한 통씩 쓰기</button>
+        <button type="button" id="modeBulk" aria-pressed="false">한꺼번에 만들기</button>
+      </div>
+
+      <form class="box letter-form" id="bulkForm" novalidate hidden>
+        <h2>한꺼번에 만들기</h2>
+        <p class="help">공통 편지를 한 번 쓰고, 받는 사람을 한 줄에 한 명씩 적어요. 본문에 <code>{이름}</code>을 쓰면 그 사람 이름으로, <code>{이름아}</code>를 쓰면 "지민아", "민수야"처럼 받침에 맞게 바뀌어요. 스프레드시트에서 복사해 붙여 넣어도 돼요.</p>
+        <div class="field">
+          <label for="bulkTitle">제목</label>
+          <input id="bulkTitle" maxlength="40" placeholder="비워 두면 '새해 복 많이 받아!'">
+        </div>
+        <div class="field">
+          <label for="bulkBody">공통 편지</label>
+          <textarea id="bulkBody" maxlength="2000" rows="6" placeholder="{이름아}, 2026년에 같이 놀아줘서 진짜 고마웠어.&#10;2027년에도 잘 부탁해!"></textarea>
+        </div>
+        <div class="field">
+          <label for="bulkList">받는 사람 <span class="hint">(한 줄에 한 명: 이름, 나만 보는 메모, 추신)</span></label>
+          <textarea id="bulkList" rows="8" placeholder="지민, 대학 동기, 종강하면 강릉 가자&#10;지민, 고등학교&#10;민수"></textarea>
+        </div>
+        <div class="bulk-preview" id="bulkPreview" aria-live="polite">받는 사람을 적으면 여기에 미리보기가 나와요.</div>
+        <p class="error" id="bulkError" role="alert" hidden></p>
+        <div class="actions">
+          <button class="btn primary" id="bulkSave" type="submit">만들기</button>
+        </div>
+      </form>
+
       <form class="box letter-form" id="letterForm" novalidate>
         <h2 id="formTitle">새 편지 쓰기</h2>
         <div class="row2">
@@ -169,6 +209,17 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
           <button class="btn" id="cancelEdit" type="button" hidden>고치기 취소</button>
         </div>
       </form>
+      <div class="box send-tools">
+        <div class="field">
+          <label for="sendMsg">링크랑 같이 보낼 말 <span class="hint">({이름}, {이름아} 쓸 수 있어요. 비우면 링크만)</span></label>
+          <input id="sendMsg" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="letterSearch">찾기</label>
+          <input id="letterSearch" type="search" placeholder="이름이나 메모">
+        </div>
+        <button class="btn" id="copyAll" type="button">보이는 목록 전부 복사</button>
+      </div>
       <p class="empty" id="lettersEmpty" hidden>아직 쓴 편지가 없어요. 위에서 첫 편지를 써 보세요.</p>
       <ul class="cards" id="letterCards"></ul>
     </section>
@@ -202,7 +253,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
       <button class="mini edit" type="button">고치기</button>
       <button class="mini remove" type="button">지우기</button>
     </div>
-    <div class="foot"><span class="date"></span><span class="date replies"></span></div>
+    <div class="foot"><span class="date"></span><span class="copied" hidden>복사함</span><span class="date replies"></span></div>
   </li>
 </template>
 
@@ -263,6 +314,39 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     return l.to_name + '한테 쓴 편지' + (l.memo ? ' / ' + l.memo : '');
   }
 
+  /* ---------- 이름 넣기 ---------- */
+  function hasJong(word) {
+    const c = word.charCodeAt(word.length - 1);
+    return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0;
+  }
+  function vocative(name) {
+    const c = name.charCodeAt(name.length - 1);
+    const hangul = c >= 0xAC00 && c <= 0xD7A3;
+    return name + (hangul ? (hasJong(name) ? '아' : '야') : '');
+  }
+  const fillName = (text, name) => text.split('{이름아}').join(vocative(name)).split('{이름}').join(name);
+  const len = (t) => Array.from(t || '').length;
+
+  /* ---------- 이 브라우저에만 기억해 두는 것 (보낼 말, 복사한 편지) ---------- */
+  const store = {
+    get(key, fallback) { try { const v = localStorage.getItem('ny2027.' + key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(key, value) { try { localStorage.setItem('ny2027.' + key, JSON.stringify(value)); } catch (e) { /* 저장 못 해도 괜찮음 */ } },
+  };
+  const DEFAULT_SEND_MSG = '{이름아}, 새해 선물 왔어! 눌러 봐';
+  const sendMsgEl = $('sendMsg');
+  sendMsgEl.value = store.get('sendMsg', DEFAULT_SEND_MSG);
+  sendMsgEl.addEventListener('input', () => store.set('sendMsg', sendMsgEl.value));
+  let copied = new Set(store.get('copied', []));
+  function markCopied(codes) {
+    codes.forEach((c) => copied.add(c));
+    store.set('copied', Array.from(copied));
+  }
+  function messageFor(l) {
+    const msg = sendMsgEl.value.trim();
+    const link = letterLink(l.code);
+    return msg ? fillName(msg, l.to_name) + '\n' + link : link;
+  }
+
   /* ---------- 탭 ---------- */
   function selectTab(which) {
     const replies = which === 'replies';
@@ -298,10 +382,16 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     }));
   }
 
+  function visibleLetters() {
+    const q = $('letterSearch').value.trim().toLowerCase();
+    if (!q) return letters;
+    return letters.filter((l) => (l.to_name + ' ' + (l.memo || '') + ' ' + l.code).toLowerCase().includes(q));
+  }
+
   function renderLetters() {
     $('letterCount').textContent = letters.length ? '(' + letters.length + ')' : '';
     $('lettersEmpty').hidden = letters.length > 0;
-    letterCards.replaceChildren(...letters.map((l) => {
+    letterCards.replaceChildren(...visibleLetters().map((l) => {
       const li = $('letterTpl').content.firstElementChild.cloneNode(true);
       li.querySelector('.name').textContent = 'To. ' + l.to_name;
       const memo = li.querySelector('.memo');
@@ -314,7 +404,8 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
       const link = letterLink(l.code);
       const open = li.querySelector('.open');
       open.href = link;
-      li.querySelector('.copy').addEventListener('click', () => copyLink(link, l.to_name));
+      li.querySelector('.copied').hidden = !copied.has(l.code);
+      li.querySelector('.copy').addEventListener('click', () => copyLetter(l));
       const edit = li.querySelector('.edit'), remove = li.querySelector('.remove');
       if (!db) { edit.remove(); remove.remove(); li.classList.add('example'); }
       else {
@@ -325,14 +416,133 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     }));
   }
 
-  async function copyLink(link, name) {
+  async function copyText(text, doneMsg) {
     try {
-      await navigator.clipboard.writeText(link);
-      toast(name + ' 링크를 복사했어요');
+      await navigator.clipboard.writeText(text);
+      toast(doneMsg);
     } catch (err) {
-      window.prompt('이 링크를 복사해서 보내세요', link);
+      window.prompt('복사해서 보내세요', text);
     }
   }
+  async function copyLetter(l) {
+    await copyText(messageFor(l), l.to_name + (l.memo ? ' (' + l.memo + ')' : '') + ' 것을 복사했어요');
+    markCopied([l.code]);
+    renderLetters();
+  }
+  $('copyAll').addEventListener('click', async () => {
+    const list = visibleLetters();
+    if (!list.length) { toast('복사할 편지가 없어요'); return; }
+    const text = list.map((l) => 'To. ' + l.to_name + (l.memo ? ' (' + l.memo + ')' : '') + '\n' + messageFor(l)).join('\n\n');
+    await copyText(text, list.length + '명 목록을 복사했어요. 메모장에 붙여 두고 하나씩 보내세요');
+    markCopied(list.map((l) => l.code));
+    renderLetters();
+  });
+  $('letterSearch').addEventListener('input', renderLetters);
+
+  /* ---------- 한 통씩 / 한꺼번에 ---------- */
+  function selectMode(bulk) {
+    $('modeOne').setAttribute('aria-pressed', String(!bulk));
+    $('modeBulk').setAttribute('aria-pressed', String(bulk));
+    $('letterForm').hidden = bulk;
+    $('bulkForm').hidden = !bulk;
+  }
+  $('modeOne').addEventListener('click', () => selectMode(false));
+  $('modeBulk').addEventListener('click', () => selectMode(true));
+
+  function parseList(text) {
+    const rows = [];
+    const problems = [];
+    text.split(/\r?\n/).forEach((raw, i) => {
+      const line = raw.trim();
+      if (!line) return;
+      const parts = (line.includes('\t') ? line.split('\t') : line.split(',')).map((x) => x.trim());
+      const row = { line: i + 1, name: parts[0] || '', memo: parts[1] || '', ps: parts.slice(2).join(', ').trim() };
+      if (!row.name) problems.push(row.line + '번째 줄: 이름이 비어 있어요');
+      else if (len(row.name) > 20) problems.push(row.line + '번째 줄: 이름이 20자를 넘어요');
+      if (len(row.memo) > 40) problems.push(row.line + '번째 줄: 메모가 40자를 넘어요');
+      if (len(row.ps) > 200) problems.push(row.line + '번째 줄: 추신이 200자를 넘어요');
+      rows.push(row);
+    });
+    return { rows, problems };
+  }
+
+  function bulkCheck() {
+    const body = $('bulkBody').value.trim();
+    const { rows, problems } = parseList($('bulkList').value);
+    if (body) {
+      rows.forEach((r) => { if (r.name && len(fillName(body, r.name)) > 2000) problems.push(r.line + '번째 줄: 이름을 넣은 편지가 2000자를 넘어요'); });
+    }
+    const seen = new Map();
+    const warnings = [];
+    rows.forEach((r) => {
+      const key = r.name + '|' + r.memo;
+      if (seen.has(key)) warnings.push(r.line + '번째 줄이 ' + seen.get(key) + '번째 줄과 이름, 메모가 같아요. 메모로 구분해 두면 좋아요');
+      else seen.set(key, r.line);
+    });
+    return { body, rows, problems, warnings };
+  }
+
+  function renderBulkPreview() {
+    const { body, rows, problems, warnings } = bulkCheck();
+    const box = $('bulkPreview');
+    box.replaceChildren();
+    if (!rows.length) { box.textContent = '받는 사람을 적으면 여기에 미리보기가 나와요.'; return; }
+    const add = (text, cls) => { const d = document.createElement('div'); d.textContent = text; if (cls) d.className = cls; box.appendChild(d); };
+    add(rows.length + '명 인식됨');
+    problems.forEach((t) => add('고쳐야 해요: ' + t, 'warn'));
+    warnings.forEach((t) => add('확인해 보세요: ' + t, 'warn'));
+    const first = rows.find((r) => r.name);
+    if (first && body) {
+      add('');
+      add('예시 (' + first.name + (first.memo ? ' / ' + first.memo : '') + ')');
+      add(fillName(body, first.name) + (first.ps ? '\nP.S. ' + first.ps : ''));
+    }
+    $('bulkSave').textContent = rows.length + '통 만들기';
+  }
+  const onBulkInput = () => { $('bulkError').hidden = true; renderBulkPreview(); };
+  $('bulkBody').addEventListener('input', onBulkInput);
+  $('bulkList').addEventListener('input', onBulkInput);
+
+  $('bulkForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('bulkError');
+    err.hidden = true;
+    if (!db) return;
+    const { body, rows, problems } = bulkCheck();
+    const title = $('bulkTitle').value.trim();
+    if (!body) { err.textContent = '공통 편지를 적어 주세요.'; err.hidden = false; return; }
+    if (!rows.length) { err.textContent = '받는 사람을 한 줄에 한 명씩 적어 주세요.'; err.hidden = false; return; }
+    if (problems.length) { err.textContent = '미리보기에 "고쳐야 해요"로 나온 줄을 먼저 고쳐 주세요.'; err.hidden = false; return; }
+    if (!window.confirm(rows.length + '통을 만들까요?')) return;
+    const btn = $('bulkSave');
+    btn.disabled = true;
+    try {
+      let lastError = null;
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const used = new Set(letters.map((l) => l.code));
+        const recs = rows.map((r) => {
+          let code;
+          do { code = newCode(); } while (used.has(code));
+          used.add(code);
+          return { code, to_name: r.name, memo: r.memo || null, title: title || null, body: fillName(body, r.name), ps: r.ps || null };
+        });
+        const { error } = await db.from('letters').insert(recs);
+        lastError = error;
+        if (!error || error.code !== '23505') break; // 코드가 겹치면 새로 뽑아서 다시
+      }
+      if (lastError) throw lastError;
+      toast(rows.length + '통을 만들었어요. 아래에서 링크를 복사해 보내 주세요');
+      $('bulkList').value = '';
+      renderBulkPreview();
+      await loadAll();
+    } catch (error) {
+      console.error(error);
+      err.textContent = '만들지 못했어요. ' + (error.message || '');
+      err.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
 
   /* ---------- 불러오기 ---------- */
   async function loadAll() {
@@ -448,6 +658,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     $('refresh').hidden = true;
     $('logout').hidden = true;
     saveBtn.disabled = true;
+    $('bulkSave').disabled = true;
     const now = new Date().toISOString();
     letters = [
       { id: 1, created_at: now, code: '7KQ2MX', to_name: '지민', memo: '대학 동기 지민', body: '올해도 같이 놀아줘서 고마웠어. 새해에도 잘 부탁해!' },
