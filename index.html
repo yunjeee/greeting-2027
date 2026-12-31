@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#8FCBEA">
 <meta property="og:type" content="website">
 <meta property="og:title" content="윤지가 보낸 2027 연하장">
-<meta property="og:description" content="양이랑 놀다 보면 편지가 나와! 윤지가 직접 만든 새해 연하장">
+<meta property="og:description" content="양이랑 놀다 보면 나오는 편지 한 통, 윤지가 직접 만든 2027 연하장">
 <!-- 배포한 뒤 아래 주소를 og-image.png의 전체 주소로 바꿔 주세요 (README 5단계) -->
 <meta property="og:image" content="https://yunjeee.github.io/greeting-2027/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
@@ -266,7 +266,7 @@ svg{shape-rendering:crispEdges}
         <span class="env-to" id="envTo"></span>
         <span class="env-from" id="envFrom"></span>
       </button>
-      <p class="env-hint">눌러서 열어 봐</p>
+      <p class="env-hint" id="envHint">눌러서 열어 봐</p>
     </div>
 
     <article class="box letter" id="letter" tabindex="-1" hidden>
@@ -301,7 +301,7 @@ svg{shape-rendering:crispEdges}
         <span class="count" aria-live="polite"><span id="count">0</span>/500</span>
       </div>
       <fieldset class="stamps">
-        <legend>도장 하나 골라</legend>
+        <legend id="stampLegend">도장 하나 골라</legend>
         <div class="stamp-row">
           <label class="stamp"><input type="radio" name="stamp" value="heart" checked><span>
             <svg viewBox="0 0 7 7" aria-hidden="true"><path fill="#5E1C12" d="M1 0h2v1h-2z M4 0h2v1h-2z M0 1h1v1h-1z M3 1h1v1h-1z M6 1h1v1h-1z M0 2h1v1h-1z M6 2h1v1h-1z M0 3h1v1h-1z M6 3h1v1h-1z M1 4h1v1h-1z M5 4h1v1h-1z M2 5h1v1h-1z M4 5h1v1h-1z M3 6h1v1h-1z"/><path fill="#D2442B" d="M2 1h1v1h-1z M4 1h2v1h-2z M1 2h5v1h-5z M1 3h5v1h-5z M2 4h3v1h-3z M3 5h1v1h-1z"/><path fill="#EE7A5C" d="M1 1h1v1h-1z"/></svg>하트</span></label>
@@ -330,7 +330,7 @@ svg{shape-rendering:crispEdges}
 
     <div class="box ending" id="endingBox" hidden>
       <p class="label">2027 HAPPY NEW YEAR</p>
-      <h2>새해 복 많이 받아!</h2>
+      <h2 id="endingTitle">새해 복 많이 받아!</h2>
       <p class="msg" id="endingText"></p>
       <p class="note" id="endingDemo" hidden>미리보기라 답장은 저장 안 됐어</p>
       <p class="from" id="endingFrom"></p>
@@ -418,6 +418,18 @@ svg{shape-rendering:crispEdges}
     { key: 'run', label: '도망가기' },
   ];
   const remaining = () => ACTIVITIES.filter((a) => !state.done.has(a.key));
+
+  /* ---------- 반말 / 존댓말 ---------- */
+  // 편지함에서 '존댓말로 보여 주기'를 켠 편지면, 친구한테 말 거는 문구를 존댓말로 바꿔요.
+  // (양이 나타났다! 같은 게임 해설은 그대로 둬요)
+  const polite = () => !!(state.letter && state.letter.polite);
+  const T = (plain, honorific) => (polite() ? honorific : plain);
+  function applyPolite() {
+    $('envHint').textContent = T('눌러서 열어 봐', '눌러서 열어 보세요');
+    $('stampLegend').textContent = T('도장 하나 골라', '도장 하나 골라 주세요');
+    msgEl.placeholder = T('아무 말이나 좋아', '아무 말이나 좋아요');
+    $('endingTitle').textContent = T('새해 복 많이 받아!', '새해 복 많이 받으세요!');
+  }
   const allClear = () => state.envelopeOpened && remaining().length === 0;
 
   /* ---------- 화면 전환 ---------- */
@@ -588,7 +600,8 @@ svg{shape-rendering:crispEdges}
     const lines = [];
     if (state.letter) lines.push('To. ' + state.letter.to_name);
     lines.push('새해 선물 왔다!');
-    lines.push('아무 데나 눌러봐');
+    lines.push(T('아무 데나 눌러봐', '아무 데나 눌러 보세요'));
+    applyPolite();
     setLine(lines.join('\n'));
   }
 
@@ -599,7 +612,7 @@ svg{shape-rendering:crispEdges}
 
   function openMenu() {
     setMode('menu');
-    setLine('어떻게 할래?');
+    setLine(T('어떻게 할래?', '어떻게 할까요?'));
     nextBtn.hidden = true;
     const items = [
       { key: 'bless', label: '복 받기', act: bless },
@@ -668,7 +681,7 @@ svg{shape-rendering:crispEdges}
       sheepWrap.classList.remove('fade-in');
     }
     hop();
-    say(['어? 양이 뭘 물고 왔는데?', CALL + '가 보낸 편지 같아\n메뉴에서 열어봐'], openMenu);
+    say([T('어? 양이 뭘 물고 왔는데?', '어? 양이 뭘 물고 왔네요?'), CALL + T('가 보낸 편지 같아\n메뉴에서 열어봐', '가 보낸 편지 같아요\n메뉴에서 열어 보세요')], openMenu);
   }
 
   function complete(key) {
@@ -689,11 +702,11 @@ svg{shape-rendering:crispEdges}
   function bless() {
     glowHp();
     hop();
-    say(['양이 복을 한가득 줬다!', '행운 +100\n건강 +100\n잔고는... 알아서 올려야 한대'], () => complete('bless'));
+    say(['양이 복을 한가득 줬다!', T('행운 +100\n건강 +100\n잔고는... 알아서 올려야 한대', '행운 +100\n건강 +100\n잔고는... 알아서 올려야 한대요')], () => complete('bless'));
   }
 
   const PET_GOAL = 5;
-  const petLine = () => '양을 톡톡 누르거나 복복 쓰다듬어줘\n(' + state.pets + '/' + PET_GOAL + ')';
+  const petLine = () => T('양을 톡톡 누르거나 복복 쓰다듬어줘', '양을 톡톡 누르거나 복복 쓰다듬어 주세요') + '\n(' + state.pets + '/' + PET_GOAL + ')';
 
   function play() {
     say(['양이 쓰다듬어 달라고 머리를 들이민다'], () => {
@@ -770,11 +783,11 @@ svg{shape-rendering:crispEdges}
     const b = state.blessing;
     say(first
       ? ['양이 목을 가다듬는다...', { text: '양의 새해 덕담!\n' + b.text, fx: hop }]
-      : ['덕담은 하나만! 아까 그거 다시 해 줄게', b.text], () => complete('wish'));
+      : [T('덕담은 하나만! 아까 그거 다시 해 줄게', '덕담은 하나만! 아까 그거 다시 해 줄게요'), b.text], () => complete('wish'));
   }
 
   function run() {
-    say(['도망칠 수 없다!', '이미 2027년이 시작됐거든'], () => complete('run'));
+    say(['도망칠 수 없다!', T('이미 2027년이 시작됐거든', '이미 2027년이 시작됐거든요')], () => complete('run'));
   }
 
   function openLetter() {
@@ -794,7 +807,7 @@ svg{shape-rendering:crispEdges}
     const to = $('letterTo');
     to.hidden = !mine;
     to.textContent = mine ? 'To. ' + mine.to_name : '';
-    $('letterTitle').textContent = (mine && mine.title) || LETTER.title;
+    $('letterTitle').textContent = (mine && mine.title) || T(LETTER.title, '새해 복 많이 받으세요!');
     $('letterBody').textContent = mine ? mine.body : LETTER.body;
     const ps = $('letterPs');
     const psText = mine && mine.ps ? String(mine.ps) : '';
@@ -812,7 +825,7 @@ svg{shape-rendering:crispEdges}
     setMode('reply');
     $('replyTitle').textContent = CALL + '한테 답장 쓰기';
     $('replyNote').textContent = CONFIGURED
-      ? '답장은 ' + CALL + '만 볼 수 있어'
+      ? '답장은 ' + CALL + T('만 볼 수 있어', '만 볼 수 있어요')
       : '답장은 ' + CALL + '만 볼 수 있어 (지금은 미리보기라 저장 안 돼)';
     if (!nameEl.value && state.letter) nameEl.value = state.letter.to_name;
     errEl.hidden = true;
@@ -829,7 +842,7 @@ svg{shape-rendering:crispEdges}
     const message = msgEl.value.trim();
     const checked = form.querySelector('input[name="stamp"]:checked');
     const stamp = checked ? checked.value : 'heart';
-    if (!name || !message) { showError('이름이랑 할 말 둘 다 써줘!'); return; }
+    if (!name || !message) { showError(T('이름이랑 할 말 둘 다 써줘!', '이름이랑 할 말 둘 다 써 주세요!')); return; }
     errEl.hidden = true;
     sendBtn.disabled = true;
     sendBtn.textContent = '보내는 중...';
@@ -851,7 +864,7 @@ svg{shape-rendering:crispEdges}
       showDone();
     } catch (err) {
       console.error(err);
-      showError('앗, 전송이 안 됐어. 조금 있다가 다시 눌러줘');
+      showError(T('앗, 전송이 안 됐어. 조금 있다가 다시 눌러줘', '앗, 전송이 안 됐어요. 조금 있다가 다시 눌러 주세요'));
     } finally {
       sendBtn.disabled = false;
       sendBtn.textContent = '보내기';
@@ -862,7 +875,7 @@ svg{shape-rendering:crispEdges}
     state.replied = true;
     if (allClear()) { showEnding(); return; }
     setMode('done');
-    $('doneText').textContent = CALL + '한테 잘 갔어. 고마워!';
+    $('doneText').textContent = CALL + T('한테 잘 갔어. 고마워!', '한테 잘 갔어요. 고마워요!');
     const left = remaining().map((a) => a.label);
     $('doneHint').textContent = '아직 안 해 본 거: ' + left.join(', ');
     $('demoNote').hidden = CONFIGURED;
@@ -880,7 +893,7 @@ svg{shape-rendering:crispEdges}
 
   function showEnding() {
     setMode('ending');
-    $('endingText').textContent = '행운 가득한 2027년 보내';
+    $('endingText').textContent = T('행운 가득한 2027년 보내', '행운 가득한 2027년 보내세요');
     $('endingDemo').hidden = CONFIGURED || !state.replied;
     $('endingReply').hidden = state.replied;
     $('endingFrom').textContent = 'from. ' + FROM;
