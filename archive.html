@@ -324,7 +324,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
   }
   function letterLabel(code) {
-    if (!code) return '코드 없이 온 답장';
+    if (!code) return '공통 연하장에 온 답장';
     const l = letters.find((x) => x.code === code);
     if (!l) return '지운 편지 (' + code + ')';
     return l.to_name + '한테 쓴 편지' + (l.memo ? ' / ' + l.memo : '');

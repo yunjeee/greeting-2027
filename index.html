@@ -350,10 +350,12 @@ svg{shape-rendering:crispEdges}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
-  /* ===== 편지 내용 (마음대로 고쳐도 돼요) ===== */
+  /* ===== 공통 연하장: 코드 없이 들어온 사람이 보는 편지 (마음대로 고쳐도 돼요) ===== */
   const LETTER = {
-    title: '새해 복 많이 받아!',
-    body: '2026년에 같이 놀아줘서 진짜 고마웠어.\n2027년엔 하고 싶은 거 다 하고, 아프지 말고, 많이 웃자.\n새해에도 잘 부탁해!',
+    to: '반가운 너에게',          // 봉투랑 편지에 'To. ○○'로 보여요
+    title: '새해 복 많이 받아 !',
+    body: '양이랑 놀아 줘서 고마워 ㅎㅎ\n2026년엔 고마운 사람이 참 많았는데, 이 링크를 누른 너도 그중 한 명이야.\n2027년엔 하는 일마다 술술 풀리고, 아픈 데 없이 건강하길 🍀\n새해에도 반갑게 보자 💕',
+    polite: false,                // true로 바꾸면 공통 연하장 게임 화면이 존댓말로 나와요
   };
 
   /* ===== 덕담 듣기에서 양이 건네는 덕담 (word는 편지함에서 구분용으로만 보여요) ===== */
@@ -422,7 +424,7 @@ svg{shape-rendering:crispEdges}
   /* ---------- 반말 / 존댓말 ---------- */
   // 편지함에서 '존댓말로 보여 주기'를 켠 편지면, 친구한테 말 거는 문구를 존댓말로 바꿔요.
   // (양이 나타났다! 같은 게임 해설은 그대로 둬요)
-  const polite = () => !!(state.letter && state.letter.polite);
+  const polite = () => (state.letter ? !!state.letter.polite : !!LETTER.polite);
   const T = (plain, honorific) => (polite() ? honorific : plain);
   function applyPolite() {
     $('envHint').textContent = T('눌러서 열어 봐', '눌러서 열어 보세요');
@@ -795,7 +797,7 @@ svg{shape-rendering:crispEdges}
     const mine = state.letter;
     if (!state.envelopeOpened) {
       setMode('envelope');
-      $('envTo').textContent = mine ? 'To. ' + mine.to_name : 'To. 친구에게';
+      $('envTo').textContent = 'To. ' + (mine ? mine.to_name : LETTER.to);
       $('envFrom').textContent = 'From. ' + FROM;
       return;
     }
@@ -806,9 +808,10 @@ svg{shape-rendering:crispEdges}
     setMode('letter');
     const mine = state.letter;
     const to = $('letterTo');
-    to.hidden = !mine;
-    to.textContent = mine ? 'To. ' + mine.to_name : '';
-    $('letterTitle').textContent = (mine && mine.title) || T(LETTER.title, '새해 복 많이 받으세요!');
+    const toName = mine ? mine.to_name : LETTER.to;
+    to.hidden = !toName;
+    to.textContent = toName ? 'To. ' + toName : '';
+    $('letterTitle').textContent = mine ? (mine.title || T('새해 복 많이 받아!', '새해 복 많이 받으세요!')) : LETTER.title;
     $('letterBody').textContent = mine ? mine.body : LETTER.body;
     const ps = $('letterPs');
     const psText = mine && mine.ps ? String(mine.ps) : '';
@@ -942,8 +945,9 @@ svg{shape-rendering:crispEdges}
   });
   $('noCode').addEventListener('click', (e) => { e.stopPropagation(); state.letter = null; state.code = null; showTitle(); });
 
+  // 링크에 코드가 있으면 그 사람 편지, 없으면 바로 공통 연하장
   if (codeParam) tryCode(codeParam);
-  else showCodeEntry('');
+  else showTitle();
 })();
 </script>
 </body>
