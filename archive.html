@@ -102,6 +102,13 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
 .send-tools .field{margin:0}
 .send-tools .btn{margin-bottom:2px}
 @media (max-width:720px){.send-tools{grid-template-columns:1fr}.send-tools .find{flex-wrap:wrap}.send-tools .find .btn{width:100%}}
+.stats{max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+.stats .num{display:block;font-size:26px;line-height:1.3;color:var(--red-dark)}
+.stats .lbl{display:block;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
+.stats .sub{grid-column:1 / -1;margin:0;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted);text-align:right}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card .seen{font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
+.card .seen.read{color:var(--red-dark)}
 .card .copied{padding:0 2px;border:9px solid transparent;border-image:var(--f-tile-on) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--red-dark)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:2px 8px;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;filter:drop-shadow(2px 2px 0 rgba(42,33,28,.35))}
 </style>
@@ -152,6 +159,13 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
       </div>
     </div>
     <p class="msg" id="appMsg" role="status"></p>
+    <div class="box stats" id="stats" hidden aria-label="방문 수">
+      <div><span class="num" id="statPeople">0</span><span class="lbl">열어 본 사람</span></div>
+      <div><span class="num" id="statCommon">0</span><span class="lbl">공통 연하장</span></div>
+      <div><span class="num" id="statLetters">0</span><span class="lbl">개인 편지 열어 봄</span></div>
+      <div><span class="num" id="statRead">0</span><span class="lbl">편지까지 읽은 사람</span></div>
+      <p class="sub" id="statSub"></p>
+    </div>
 
     <section id="panelReplies" role="tabpanel" aria-labelledby="tabReplies">
       <p class="empty" id="repliesEmpty" hidden>아직 도착한 답장이 없어요. 답장이 있는데 안 보인다면 schema.sql의 is_owner에 적은 이메일이 지금 로그인한 이메일과 같은지 확인해 주세요.</p>
@@ -268,7 +282,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
       <button class="mini edit" type="button">고치기</button>
       <button class="mini remove" type="button">지우기</button>
     </div>
-    <div class="foot"><span class="date"></span><span class="copied" hidden>복사함</span><span class="date replies"></span></div>
+    <div class="foot"><span class="date"></span><span class="copied" hidden>복사함</span><span class="seen"></span><span class="date replies"></span></div>
   </li>
 </template>
 
@@ -294,6 +308,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
   let db = null;
   let letters = [];
   let replies = [];
+  let visits = null; // 방문 기록 (테이블이 없으면 null)
   let editingId = null;
   let hasPolite = true; // letters에 polite 칸이 있는지 (SQL 실행 전이면 false)
 
@@ -402,6 +417,34 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     }));
   }
 
+  function people(rows) {
+    const set = new Set();
+    rows.forEach((v, i) => set.add(v.visitor || 'row' + i));
+    return set.size;
+  }
+  function renderStats() {
+    const box = $('stats');
+    if (!visits) { box.hidden = true; return; }
+    box.hidden = false;
+    const opens = visits.filter((v) => v.kind === 'open');
+    const reads = visits.filter((v) => v.kind === 'read');
+    const codes = new Set(letters.map((l) => l.code));
+    const openedCodes = new Set(opens.filter((v) => v.letter_code && codes.has(v.letter_code)).map((v) => v.letter_code));
+    $('statPeople').textContent = String(people(opens));
+    $('statCommon').textContent = String(people(opens.filter((v) => !v.letter_code)));
+    $('statLetters').textContent = openedCodes.size + '/' + letters.length;
+    $('statRead').textContent = String(people(reads));
+    const last = visits.length ? formatDate(visits.reduce((a, v) => (v.created_at > a ? v.created_at : a), visits[0].created_at)) : '';
+    $('statSub').textContent = '링크를 연 횟수 ' + opens.length + '번' + (last ? ', 마지막 방문 ' + last : '') + ' (내 브라우저에서 연 건 안 세요)';
+  }
+  function seenText(code) {
+    if (!visits) return null;
+    const mine = visits.filter((v) => v.letter_code === code);
+    if (mine.some((v) => v.kind === 'read')) return { text: '편지 읽음', read: true };
+    if (mine.length) return { text: '링크만 열어 봄', read: false };
+    return { text: '아직 안 열어 봄', read: false };
+  }
+
   function visibleLetters() {
     const q = $('letterSearch').value.trim().toLowerCase();
     if (!q) return letters;
@@ -422,9 +465,11 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
       li.querySelector('.date').textContent = formatDate(l.created_at);
       const n = replies.filter((r) => r.letter_code === l.code).length;
       li.querySelector('.replies').textContent = n ? '답장 ' + n + '통' : '아직 답장 없음';
+      const seen = seenText(l.code), seenEl = li.querySelector('.seen');
+      if (seen) { seenEl.textContent = seen.text; seenEl.classList.toggle('read', seen.read); } else seenEl.remove();
       const link = letterLink(l.code);
       const open = li.querySelector('.open');
-      open.href = link;
+      open.href = link + '&me=1'; // 내가 열어 본 건 방문으로 안 셈
       li.querySelector('.copied').hidden = !copied.has(l.code);
       li.querySelector('.copy').addEventListener('click', () => copyLetter(l));
       const edit = li.querySelector('.edit'), remove = li.querySelector('.remove');
@@ -592,7 +637,10 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     }
     letters = lRes.data;
     replies = rRes.data;
+    const vRes = await db.from('visits').select('kind, letter_code, visitor, created_at').order('created_at', { ascending: false });
+    visits = vRes.error ? null : vRes.data; // add_visits.sql을 아직 안 돌렸으면 통계만 숨김
     appMsg.textContent = '';
+    renderStats();
     renderReplies();
     renderLetters();
   }
@@ -721,6 +769,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
     $('app').hidden = !signedIn;
     if (!signedIn) { loadedFor = null; return; }
     $('who').textContent = (session.user.email || '') + '(으)로 로그인됨';
+    try { localStorage.setItem('ny2027.owner', '1'); } catch (e) { /* 괜찮음 */ }
     if (loadedFor !== session.user.id) {
       loadedFor = session.user.id;
       loadAll();
@@ -784,7 +833,8 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
   $('refresh').addEventListener('click', loadAll);
   $('logout').addEventListener('click', async () => {
     await db.auth.signOut();
-    letters = []; replies = [];
+    letters = []; replies = []; visits = null;
+    renderStats();
     renderReplies(); renderLetters();
   });
 })();

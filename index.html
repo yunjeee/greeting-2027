@@ -553,6 +553,33 @@ svg{shape-rendering:crispEdges}
     ps: '지금은 미리보기라 아무 코드나 넣어도 이 편지가 보여',
   };
 
+  /* ---------- 방문 기록 (편지함에서 몇 명이 열었는지 보려고) ---------- */
+  // 누군지는 남기지 않고, 이 브라우저에서 만든 무작위 번호만 남겨요.
+  // 편지함에 로그인한 적 있는 내 브라우저나, 편지함의 '열어 보기'(&me=1)로 연 건 세지 않아요.
+  const logged = new Set();
+  function visitorId() {
+    try {
+      let id = localStorage.getItem('ny2027.vid');
+      if (!id || !/^[a-z0-9]{8,32}$/.test(id)) {
+        id = Array.from({ length: 16 }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
+        localStorage.setItem('ny2027.vid', id);
+      }
+      return id;
+    } catch (e) { return null; }
+  }
+  function isMe() {
+    if (params.has('me')) return true;
+    try { return localStorage.getItem('ny2027.owner') === '1'; } catch (e) { return false; }
+  }
+  function logVisit(kind) {
+    if (!CONFIGURED || logged.has(kind) || isMe()) return;
+    logged.add(kind);
+    const db = getClient();
+    if (!db) return;
+    db.from('visits').insert({ kind, letter_code: state.code || null, visitor: visitorId() })
+      .then(() => {}, () => {}); // 기록이 안 돼도 게임은 그대로
+  }
+
   async function fetchLetter(code) {
     if (!CONFIGURED) {
       await new Promise((r) => setTimeout(r, 300));
@@ -589,6 +616,7 @@ svg{shape-rendering:crispEdges}
       state.letter = found;
       state.code = CONFIGURED ? code : null;
       showTitle();
+      logVisit('open');
     } catch (err) {
       console.error(err);
       showCodeEntry(code, '편지를 못 불러왔어. 조금 있다가 다시 해줘');
@@ -933,7 +961,7 @@ svg{shape-rendering:crispEdges}
   });
   $('endingReply').addEventListener('click', (e) => { e.stopPropagation(); openReply(); });
   $('cancelReply').addEventListener('click', openLetter);
-  $('envelopeBtn').addEventListener('click', (e) => { e.stopPropagation(); state.envelopeOpened = true; showMouthLetter(false); showCard(true); });
+  $('envelopeBtn').addEventListener('click', (e) => { e.stopPropagation(); logVisit('read'); state.envelopeOpened = true; showMouthLetter(false); showCard(true); });
   $('restart').addEventListener('click', (e) => { e.stopPropagation(); openMenu(); });
   $('goHome').addEventListener('click', goHome);
   msgEl.addEventListener('input', () => { countEl.textContent = String(Array.from(msgEl.value).length); });
@@ -943,11 +971,11 @@ svg{shape-rendering:crispEdges}
     const v = normalizeCode(codeInput.value);
     if (v !== codeInput.value) codeInput.value = v;
   });
-  $('noCode').addEventListener('click', (e) => { e.stopPropagation(); state.letter = null; state.code = null; showTitle(); });
+  $('noCode').addEventListener('click', (e) => { e.stopPropagation(); state.letter = null; state.code = null; showTitle(); logVisit('open'); });
 
   // 링크에 코드가 있으면 그 사람 편지, 없으면 바로 공통 연하장
   if (codeParam) tryCode(codeParam);
-  else showTitle();
+  else { showTitle(); logVisit('open'); }
 })();
 </script>
 </body>

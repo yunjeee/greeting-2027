@@ -21,8 +21,10 @@ create table if not exists public.letters (
   memo       text check (char_length(memo) <= 40),                         -- 나만 보는 메모 (동명이인 구분용)
   title      text check (char_length(title) <= 40),
   body       text not null check (char_length(body) between 1 and 2000),
-  ps         text check (char_length(ps) <= 200)
+  ps         text check (char_length(ps) <= 200),
+  polite     boolean not null default false                               -- 게임 화면을 존댓말로
 );
+alter table public.letters add column if not exists polite boolean not null default false;
 
 alter table public.letters enable row level security;
 
@@ -38,13 +40,14 @@ create policy "owner manages letters"
 
 -- 친구들은 테이블을 직접 못 보고, 코드를 넣었을 때 그 편지 한 통만 받아요.
 -- 나만 보는 메모(memo)는 돌려주지 않아요.
-create or replace function public.get_letter(p_code text)
-returns table (to_name text, title text, body text, ps text)
+drop function if exists public.get_letter(text);
+create function public.get_letter(p_code text)
+returns table (to_name text, title text, body text, ps text, polite boolean)
 language sql stable
 security definer
 set search_path = public
 as $$
-  select l.to_name, l.title, l.body, l.ps
+  select l.to_name, l.title, l.body, l.ps, l.polite
   from public.letters l
   where l.code = upper(btrim(p_code))
   limit 1
@@ -90,5 +93,40 @@ create policy "only owner can read"
 drop policy if exists "only owner can delete" on public.replies;
 create policy "only owner can delete"
   on public.replies for delete
+  to authenticated
+  using (public.is_owner());
+
+-- =========================================================
+-- 방문 기록: 친구들은 남기기만, 보기는 나만
+-- =========================================================
+
+create table if not exists public.visits (
+  id          bigint generated always as identity primary key,
+  created_at  timestamptz not null default now(),
+  kind        text not null check (kind in ('open', 'read')),   -- open: 링크를 열었음, read: 편지 봉투까지 열었음
+  letter_code text check (letter_code is null or letter_code ~ '^[A-HJ-NP-Z2-9]{6}$'),  -- 비어 있으면 공통 연하장
+  visitor     text check (visitor is null or visitor ~ '^[a-z0-9]{8,32}$')
+);
+
+alter table public.visits enable row level security;
+
+grant insert on public.visits to anon, authenticated;
+grant select, delete on public.visits to authenticated;
+
+drop policy if exists "anyone can log a visit" on public.visits;
+create policy "anyone can log a visit"
+  on public.visits for insert
+  to anon, authenticated
+  with check (true);
+
+drop policy if exists "owner reads visits" on public.visits;
+create policy "owner reads visits"
+  on public.visits for select
+  to authenticated
+  using (public.is_owner());
+
+drop policy if exists "owner deletes visits" on public.visits;
+create policy "owner deletes visits"
+  on public.visits for delete
   to authenticated
   using (public.is_owner());
