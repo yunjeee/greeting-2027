@@ -35,14 +35,14 @@ svg{shape-rendering:crispEdges}
 
 .stage{position:relative;max-width:440px;margin:0 auto;height:100vh;height:100dvh;min-height:620px;display:flex;flex-direction:column;overflow:hidden;background:#3A2A20}
 .scene{position:relative;flex:1 1 auto;min-height:280px;background:#8FCBEA url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIIAAACqCAIAAADungDxAAADuUlEQVR42u3bPWvbQBzH8dNxnmqnmEJJIdDFU6eMHfsG/DZK9r4Bv4HQ1WQvfQHZ2qGGLoYS6NRCm6UmJCX0ATvO5FA6nFFk2TpJp4c7W98fQfwtYjX6f6y7k5oErz9dC+I6khbAQGCAgcAAA4EBBgIDDAQGGAgMMBAYYCAwwEBggIHAAAOBAQYCAwwEBhgIDDAQGGAgMBAYYCAwwEBggIHAAAOBAQYCAwwEBhhIAYb9tgpfULuq5c/5na7224raVS3Diq3DrWRk8KEO3n79wwzJSonAAAOBAQYCAwwEBhgIDDAQGGAgMMBAYICBwAADgQEGAgMMBAYYCAwwEBhgIDDAQGCAgRbAQGDwiuGgc/8XcdSuanlxc6erg46idlXLsGLrcCsZGXyog48XM2ZIVkoEBhgIDDAQGGAgMMBAYICBwAADgcGY4fAktvUnzXrQPRyeHB291FsYCHMDDAQGGFgRNXOK9nZFxEqJQYnAAAPJyfC0c7+Luv5a6tc/bpZ7qe3qw+N+d9A/PF5+dQf9XMcJJtOZfs3Wbtsd9A2jzedXp1mOIxkZitRmA32VZDlOMJly32CZmEG71xNCzM/P17/z7+CUlVLlBu1eTxtkBIOh/JgBuG+obzgq/hYY3F8KQghFK4tk44TMoMQzJQIDDE1M6u1Y3rfAwNXQmAuChxnuJbJ8GwzVSmSk4gmrqOjxRq5RCwafpugnt1/CXdT111K/vnrwTO+ldlKLxeV4Mp2xdbuVjAw+1MHicswMyV00EWIn/9tnNG9FX75oL2Cw7J1FE8MjXN+s3AmNxJ7/Hl7MDaN5K9a7MI87e2aSpO5vPJSfEqN5yzGDbmJqB9dJwmR8r7cS+iPoksFwEVQXbekJRtgB1SiD8OoZCceXRWwYkI0yiGIkLQpqO/1oB2QDDdxKbDz94P23M8NYaf5B817XuSbk2qYKu7Ow6Ibh9IM3Zx+SFiGpLcs13XlyEVhLpK6MDWvr1M/fkqHqtYe3BllOweIijn2sU9+rSlx7rH8Qst9bOZ8noqdQ5NbE7i2q3DOJnYzeOf03FkI8lM89f7Dj8LNS/n3D9+m72J6r37+EEOLR5vvE7DyaMyn+M9fBEPZo2fS1JO1P4slxhNXjbKOHKgsgpUfWzbU4zhZ6KIcAFSXmsRUYapcADHOStxi6k6rcCcBzDH88Yp1Uu/Txr2GkMq/WrGdEFT1u9IeL/XvbC1Dw4qinD2rluJG14870PeOyquqFXI4perdb77DLgt9TEvy6GIFhm/IfOOtIBMMmdZ8AAAAASUVORK5CYII=") center bottom/cover no-repeat;image-rendering:pixelated}
-.stage[data-mode="letter"] .scene,.stage[data-mode="reply"] .scene,.stage[data-mode="done"] .scene{flex:0 0 196px;min-height:0}
+.stage[data-mode="envelope"] .scene,.stage[data-mode="letter"] .scene,.stage[data-mode="reply"] .scene,.stage[data-mode="done"] .scene{flex:0 0 196px;min-height:0}
 .stage:not([data-mode="title"]):not([data-mode="code"]):not([data-mode="ending"]) .title{display:none}
 .fw{position:absolute;width:54px;height:54px;z-index:1}
 .stage:not([data-mode="ending"]) .fw{display:none}
 .fw1{left:7%;top:31%}
 .fw2{right:9%;top:23%;width:44px;height:44px}
 .fw3{left:60%;top:45%;width:40px;height:40px}
-.stage[data-mode="letter"] .c2,.stage[data-mode="reply"] .c2,.stage[data-mode="done"] .c2,.stage[data-mode="letter"] .c3,.stage[data-mode="reply"] .c3,.stage[data-mode="done"] .c3{display:none}
+.stage[data-mode="envelope"] .c2,.stage[data-mode="letter"] .c2,.stage[data-mode="reply"] .c2,.stage[data-mode="done"] .c2,.stage[data-mode="envelope"] .c3,.stage[data-mode="letter"] .c3,.stage[data-mode="reply"] .c3,.stage[data-mode="done"] .c3{display:none}
 
 .hud{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;font-family:'Galmuri11',sans-serif;font-size:12px;letter-spacing:1px;color:var(--ink);z-index:3}
 .hp{display:flex;align-items:center;gap:5px}
@@ -56,7 +56,7 @@ svg{shape-rendering:crispEdges}
 .c3{left:58%;top:12%;width:48px}
 
 .sheep-wrap{position:absolute;left:50%;bottom:-4px;width:min(64vw,275px);transform:translateX(-56%);z-index:1}
-.stage[data-mode="letter"] .sheep-wrap,.stage[data-mode="reply"] .sheep-wrap,.stage[data-mode="done"] .sheep-wrap{width:125px}
+.stage[data-mode="envelope"] .sheep-wrap,.stage[data-mode="letter"] .sheep-wrap,.stage[data-mode="reply"] .sheep-wrap,.stage[data-mode="done"] .sheep-wrap{width:125px}
 .stage,.stage button,.stage input,.stage textarea{touch-action:manipulation}
 .sheep-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:default;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sheep-btn[aria-disabled="false"]{cursor:pointer}
@@ -70,7 +70,7 @@ svg{shape-rendering:crispEdges}
 
 .ground{position:relative;z-index:2;flex:none;height:36px;margin-top:-12px;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAYAAAADFL+5AAABDUlEQVR42s2SvUoDURCFvyyptlgWRMQqhUTIkyjaCFrtO2yZ50ijL7OtTxBSLBi8kOJyERFChNh5LWTW8e4Pq1H0VGdmz5w5d1j4b5gtph7Ae++F99ELny2m/mV+5ds0YT8Km8ZZAM5vTiveZWacrXrGWYyzXN4+N3qG88ZZIoC8yD6ZttV5kXkxy4vMS78pqJ7R+lA76HPm38SwKf1XcH/3xNHx3rfno11fsMvyHwnQdZk+3wZn1yd/+w9clK9VcXiwj3t4rHFdrzdb0iQGqPHJeARAuVyRJnHNQ/TrzRaANIkZinm5XAEfYjERiJHuaUzGo2pGNHq5fojeE4lQJ+ta9G5Q14TXagsZat4AHMClbJhZdTkAAAAASUVORK5CYII=") left top/96px 36px repeat-x;image-rendering:pixelated}
 .panel{flex:none;display:flex;flex-direction:column;min-height:clamp(270px,42%,380px);max-height:74%;overflow-y:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom));background:#9A6B45 url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAABgklEQVR42q1WvW4CMQwOVoaKSieEdDploVOHTmzwBDwNb8RTVOrSV2i3Th06wRKdTkKIgZnBwqTOr3N4uoTw2f782clkt92YrrX9oG7GliV2Ol/wY9ZM2SYopRhcCbrpWvbB0HE5a6ZaCe0W7OBGw6DxDG6KHTCs7Blw3RKVFeZy5Zr2k/KXItI4RUEBFELHDruBailcYUKECT56RTFifwnLtCKhBL2AnmMaqI79Xw2oX0TiKUxXV4uHNQEbMBjr2+uLfohyCJ04wFhtP0BJN4oY40VOzFH0h2Ws9q2ziVOyhZ3FDCrmFxOoT4urXUjgpm8eH3e5Xi3XKxQP/TTZbTei2ZKwgz02z0/spM7ew4XNEeMTYmyIZHM6X37/9jIViR4W/mPiPq5HDmpWXoImHF09qN1IP94/F2buq9Z0LaRJT1TCBVqYeTAb2w95mUrtYI9uNqOmKUb68/XtbmI2lJwe01yM+qhM/ROF1WbBBkN8/LOFQsTpACW3efZmD74csFWvIADsUTibStAAAAAASUVORK5CYII=") left top/96px 96px repeat;image-rendering:pixelated}
-.stage[data-mode="letter"] .panel,.stage[data-mode="reply"] .panel,.stage[data-mode="done"] .panel{flex:1 1 auto;max-height:none}
+.stage[data-mode="envelope"] .panel,.stage[data-mode="letter"] .panel,.stage[data-mode="reply"] .panel,.stage[data-mode="done"] .panel{flex:1 1 auto;max-height:none}
 
 .box{position:relative;margin-block:auto;border:12px solid transparent;border-image:var(--f-box) 4 fill / 12px stretch;padding:8px 10px;filter:drop-shadow(3px 3px 0 rgba(42,33,28,.4));image-rendering:auto}
 .dialog{min-height:150px;cursor:pointer}
@@ -99,14 +99,23 @@ svg{shape-rendering:crispEdges}
 .next svg{width:15px;height:9px}
 
 .letter{outline:none}
-.letter .postmark{position:absolute;top:-4px;right:-2px;width:46px;height:52px;display:flex;align-items:center;justify-content:center;border:9px solid transparent;border-image:var(--f-tile) 3 fill / 9px stretch;transform:rotate(6deg)}
-.letter .postmark svg{width:24px;height:24px}
+.card-inner{position:relative;padding:24px 24px 24px;box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 5px var(--cream),inset 0 0 0 6px var(--red)}
+.card-inner .corner{position:absolute;width:12px;height:12px}
+.corner.tl{top:9px;left:9px}.corner.tr{top:9px;right:9px}.corner.bl{bottom:9px;left:9px}.corner.br{bottom:9px;right:9px}
+.card-head{margin:0 0 14px;text-align:center;font-family:'Galmuri11',sans-serif;font-size:12px;letter-spacing:3px;color:var(--red-dark)}
+.stamp-big{position:absolute;top:-10px;right:-6px;width:48px;height:56px;transform:rotate(7deg);filter:drop-shadow(2px 2px 0 rgba(42,33,28,.3))}
+.stamp-big svg{width:100%;height:100%}
 .letter .to{margin:0 0 6px;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
-.letter h1{margin:0 0 10px;font-family:'Galmuri11',sans-serif;font-size:24px;font-weight:700;line-height:1.4;padding-right:44px}
+.letter h1{margin:0 0 10px;font-family:'Galmuri11',sans-serif;font-size:24px;font-weight:700;line-height:1.4;padding-right:30px}
 .letter .body{margin:0;line-height:1.85;white-space:pre-line}
 .letter .ps{margin:12px 0 0;line-height:1.85;white-space:pre-line}
-.keyword{display:inline-block;margin-top:14px;padding:2px 2px;border:9px solid transparent;border-image:var(--f-tile-on) 3 fill / 9px stretch;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--red-dark)}
-.letter .from{margin:14px 0 0;text-align:right}
+.letter .from{margin:16px 0 0;text-align:right}
+.envelope-wrap{margin-block:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.envelope{position:relative;display:block;width:min(100%,340px);aspect-ratio:64 / 40;padding:0;border:0;cursor:pointer;background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAoCAYAAABOzvzpAAADIUlEQVR42u1aP2gaURz+lEcgcJMgVNEhIPUSpxSRBjqEQh1qBidxSLBLSxBCoXXoVrp1SAslEKSdRCcnhyS0KUi3wmFxsmqrdIi0g6UgFIQs6ZC+l3d6nnd65/knv+V8d8fj933v+/1+n6INANZWPBdYwPj6o2WzUfClz4WFAh/ciAIAbGsrnotPx4c4a9QAAKuhu3MNvCoVAQBen4jNSBJ2ABAcbnh9Irw+EVWpyF6alVh2BoZeq1IRy84Awyk43FcK4OX/989PAMBZozZTaqBgtUS3XWFlQHofUma8viu5TBsRuWwe2zsx5LJ5AMDDJy8AAOffKorvn799iqVHr7B0M8DA0+hTAB+8GqaFCApe6X5iKzaQAAAQ9t/3KUCVgGkri0HgqfzfvX6O2x+OZc/8Bxn2uVcBwY3oZRMcFoLDzRql0U0yl80zKSuth4HnT1RJAfW9BNbvRwf2Ck0KmERZUNAUZO9abazdiuyxHpA5ystUEG922OdK43ufAojeRPkmSRMwgoReoL1rJQVUpSK8PhHt+kc4/fdU9y+fFJgCeBLsoyZsVFmoyV+pFChwCl5wuGXgE1sxxJsd+A8yiDc7KJ8UGHi+XGiQcU/ukgS5y9KjCH6cqcl/eycmc3G8GrvtCqvtzFF+qF/gSdDdA6yaFlWpiC/134hG7jDgSlNg0CgcNAWIkUmaYaL4U18NuRV7QbddUfUBagowlIBRymI3GEa6dKoKnCdXqUxy2Txzg1ptsCkloKcsdoNhpEQXW+/XfjEiaIPjgWs9Wa1XXU7QKCKod3iTfImU6IIntI6WVJaR8Pjwmezbmtm/CRBMKPiyoOB7IyW6cGNC4Mf2AaOSkAo/AAC0pLLs9BkJ/5/PJQEAFBuenuczTwCtdT33546AdOm0Dyw/BSYZBBYFBUt9QNqiPOywOKw49akiwOqwm21+pmGPifcAmrQRhkZwuA3dz1QCzEqU7mfG/mSagU+CCDILwM0kgswScDOIIKOAtxq4GhF6cyOzdupGTwwyD8DHKQui1WyYbUisMmPXVviaAACbkeTCAaeYbcBi/03uH/xhy8Jv/vaYAAAAAElFTkSuQmCC") center/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 rgba(42,33,28,.4))}
+.envelope:focus-visible{outline:3px dashed var(--cream);outline-offset:4px}
+.env-to{position:absolute;left:0;right:0;top:66%;text-align:center;font-family:'Galmuri11',sans-serif;font-size:18px;font-weight:700;color:var(--ink)}
+.env-from{position:absolute;left:7%;bottom:9%;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
+.env-hint{margin:0;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--cream);text-shadow:1px 1px 0 var(--ink)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{flex:1 1 130px;min-height:50px;padding:0 6px;border:9px solid transparent;border-image:var(--f-btn) 3 fill / 9px stretch;background:none;cursor:pointer;filter:drop-shadow(2px 2px 0 rgba(42,33,28,.35))}
 .btn.primary{border-image-source:var(--f-btn-primary);color:var(--cream)}
@@ -135,7 +144,9 @@ svg{shape-rendering:crispEdges}
 .done-box h2{margin:0 0 8px;font-family:'Galmuri11',sans-serif;font-size:24px;font-weight:700;line-height:1.4}
 .done-box p{margin:0;line-height:1.8}
 .done-box .hint{margin-top:10px;white-space:pre-line;font-family:'Galmuri11',sans-serif;font-size:12px;color:var(--muted)}
-.ending .label{margin:0 0 4px;font-family:'Galmuri11',sans-serif;font-size:12px;letter-spacing:3px;color:var(--red-dark)}
+.ending .label{margin:0 0 6px;text-align:center;font-family:'Galmuri11',sans-serif;font-size:12px;letter-spacing:3px;color:var(--red-dark)}
+.ending h2{text-align:center}
+.ending .msg{text-align:center}
 .ending h2{margin:0 0 8px;font-family:'Galmuri11',sans-serif;font-size:24px;font-weight:700;line-height:1.4}
 .ending .msg{margin:0;line-height:1.8;white-space:pre-line}
 .clear-list{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-family:'Galmuri11',sans-serif;font-size:12px}
@@ -150,6 +161,8 @@ svg{shape-rendering:crispEdges}
 @keyframes pop{to{transform:translateY(-66px);opacity:0}}
 @keyframes glow{50%{transform:scale(1.5)}}
 @keyframes drift{to{transform:translateX(12px)}}
+@keyframes rise{from{transform:translateY(28px);opacity:0}}
+@keyframes wiggle{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 @keyframes burst{0%{transform:scale(.3);opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
 .hop{animation:hop .36s steps(3)}
 .bounce{animation:hop .42s steps(3) 5}
@@ -173,6 +186,8 @@ svg{shape-rendering:crispEdges}
   .c2{animation-duration:11s}
   .c3{animation-duration:14s}
   .fw{animation:burst 1.6s steps(4) infinite}
+  .letter.rise{animation:rise .45s steps(4)}
+  .envelope{animation:wiggle 1.8s steps(2) infinite}
   .fw2{animation-delay:.5s}
   .fw3{animation-delay:1s}
   .stage[data-mode="ending"] #sheepSvg{animation:hop .5s steps(3) infinite}
@@ -235,14 +250,28 @@ svg{shape-rendering:crispEdges}
       </button>
     </div>
 
+    <div class="envelope-wrap" id="envelopeBox" hidden>
+      <button class="envelope" id="envelopeBtn" type="button" aria-label="편지 봉투 열기">
+        <span class="env-to" id="envTo"></span>
+        <span class="env-from" id="envFrom"></span>
+      </button>
+      <p class="env-hint">눌러서 열어 봐</p>
+    </div>
+
     <article class="box letter" id="letter" tabindex="-1" hidden>
-      <span class="postmark" aria-hidden="true"><svg viewBox="0 0 7 7" aria-hidden="true"><path fill="#D2442B" d="M1 0h5v1h-5z M0 1h7v2h-7z M0 3h2v1h-2z M5 3h2v1h-2z"/><path fill="#2A211C" d="M2 2h3v4h-3z M1 3h1v1h-1z M5 3h1v1h-1z"/><path fill="#fff" d="M2 3h1v1h-1z M4 3h1v1h-1z"/></svg></span>
-      <p class="to" id="letterTo"></p>
-      <h1 id="letterTitle"></h1>
-      <p class="body" id="letterBody"></p>
-      <p class="ps" id="letterPs" hidden></p>
-      <span class="keyword" id="letterKeyword" hidden></span>
-      <p class="from" id="letterFrom"></p>
+      <div class="card-inner">
+        <svg class="corner tl" viewBox="0 0 3 3" aria-hidden="true"><path fill="#D2442B" d="M1 0h1v1h-1z M0 1h3v1h-3z M1 2h1v1h-1z"/></svg>
+        <svg class="corner tr" viewBox="0 0 3 3" aria-hidden="true"><path fill="#D2442B" d="M1 0h1v1h-1z M0 1h3v1h-3z M1 2h1v1h-1z"/></svg>
+        <svg class="corner bl" viewBox="0 0 3 3" aria-hidden="true"><path fill="#D2442B" d="M1 0h1v1h-1z M0 1h3v1h-3z M1 2h1v1h-1z"/></svg>
+        <svg class="corner br" viewBox="0 0 3 3" aria-hidden="true"><path fill="#D2442B" d="M1 0h1v1h-1z M0 1h3v1h-3z M1 2h1v1h-1z"/></svg>
+        <span class="stamp-big" aria-hidden="true"><svg viewBox="0 0 12 14"><path fill="#FFFDF7" d="M0 0h1v1h-1z M2 0h1v1h-1z M4 0h1v1h-1z M6 0h1v1h-1z M8 0h1v1h-1z M10 0h1v1h-1z M1 1h11v1h-11z M0 2h2v1h-2z M10 2h1v1h-1z M1 3h1v1h-1z M10 3h2v1h-2z M0 4h2v1h-2z M10 4h1v1h-1z M1 5h1v1h-1z M10 5h2v1h-2z M0 6h2v1h-2z M10 6h1v1h-1z M1 7h1v1h-1z M10 7h2v1h-2z M0 8h2v1h-2z M10 8h1v1h-1z M1 9h1v1h-1z M10 9h2v1h-2z M0 10h2v1h-2z M10 10h1v1h-1z M1 11h1v1h-1z M10 11h2v1h-2z M0 12h11v1h-11z M1 13h1v1h-1z M3 13h1v1h-1z M5 13h1v1h-1z M7 13h1v1h-1z M9 13h1v1h-1z M11 13h1v1h-1z"/><path fill="#F9D7CC" d="M2 2h6v1h-6z M9 2h1v1h-1z M2 3h6v1h-6z M2 4h1v1h-1z M7 4h3v1h-3z M2 5h1v1h-1z M9 5h1v1h-1z M2 6h1v1h-1z M2 7h1v1h-1z M9 7h1v1h-1z M2 8h2v1h-2z M5 8h1v1h-1z M7 8h3v1h-3z M2 9h2v1h-2z M5 9h1v1h-1z M7 9h3v1h-3z M2 10h8v1h-8z M2 11h8v1h-8z"/><path fill="#D2442B" d="M3 4h4v1h-4z M3 5h5v1h-5z M3 6h4v1h-4z M3 7h4v1h-4z"/><path fill="#2A211C" d="M8 5h1v1h-1z M7 6h3v1h-3z M7 7h2v1h-2z M4 8h1v1h-1z M6 8h1v1h-1z M4 9h1v1h-1z M6 9h1v1h-1z"/><path fill="#F3713F" d="M8 2h1v1h-1z M8 3h2v1h-2z"/></svg></span>
+        <p class="card-head">2027 HAPPY NEW YEAR</p>
+        <p class="to" id="letterTo"></p>
+        <h1 id="letterTitle"></h1>
+        <p class="body" id="letterBody"></p>
+        <p class="ps" id="letterPs" hidden></p>
+        <p class="from" id="letterFrom"></p>
+      </div>
       <div class="actions">
         <button class="btn primary" id="toReply" type="button">답장 쓰기</button>
         <button class="btn" id="backToMenu" type="button">양이랑 더 놀기</button>
@@ -289,10 +318,9 @@ svg{shape-rendering:crispEdges}
     </div>
 
     <div class="box ending" id="endingBox" hidden>
-      <p class="label">ALL CLEAR</p>
+      <p class="label">2027 HAPPY NEW YEAR</p>
       <h2>새해 복 많이 받아!</h2>
       <p class="msg" id="endingText"></p>
-      <ul class="clear-list" id="clearList"></ul>
       <p class="note" id="endingDemo" hidden>미리보기라 답장은 저장 안 됐어</p>
       <p class="from" id="endingFrom"></p>
       <div class="actions">
@@ -316,20 +344,20 @@ svg{shape-rendering:crispEdges}
     body: '2026년에 같이 놀아줘서 진짜 고마웠어.\n2027년엔 하고 싶은 거 다 하고, 아프지 말고, 많이 웃자.\n새해에도 잘 부탁해!',
   };
 
-  /* ===== 소원 빌기에서 나오는 운세 ===== */
-  const FORTUNES = [
-    { word: '꾸준함', text: '작게 시작한 게 연말쯤엔 꽤 커져 있을 듯' },
-    { word: '귀인', text: '올해 좋은 사람 진짜 많이 만난대' },
-    { word: '꿀잠', text: '잠 푹 자는 해. 알람 없이 깨는 날도 있음' },
-    { word: '도전', text: '고민만 하던 거 일단 질러. 생각보다 잘 됨' },
-    { word: '맛집', text: '인생 맛집 하나 새로 찾는다' },
-    { word: '행운', text: '뜻밖의 데서 좋은 소식 온대' },
-    { word: '웃음', text: '배 잡고 웃는 날이 유독 많을 거야' },
-    { word: '성장', text: '1년 뒤의 너가 지금의 너 칭찬함' },
-    { word: '여행', text: '가고 싶던 데 드디어 간다' },
-    { word: '새 취미', text: '뭔가 하나에 푹 빠지게 됨' },
-    { word: '돈복', text: '지갑이 은근 두둑해짐. 은근이 포인트' },
-    { word: '우정', text: '오래된 친구랑 더 친해지는 해 (나 포함)' },
+  /* ===== 덕담 듣기에서 양이 건네는 덕담 (word는 편지함에서 구분용으로만 보여요) ===== */
+  const BLESSINGS = [
+    { word: '꿀잠', text: '새해엔 알람 없이 개운하게 깨는 날이 많길' },
+    { word: '저녁', text: '할 일은 빨리 끝나고 저녁은 꼭 지키는 한 해 되길' },
+    { word: '귀인', text: '좋은 사람이 자꾸 곁에 생기는 해가 되길' },
+    { word: '맛집', text: '인생 맛집 하나쯤은 새로 찾는 해 되길' },
+    { word: '여행', text: '가고 싶던 곳 한 군데는 꼭 다녀오길' },
+    { word: '건강', text: '크게 아픈 데 없이 무사히 1년 보내길' },
+    { word: '웃음', text: '배 잡고 웃는 날이 우는 날보다 훨씬 많길' },
+    { word: '용기', text: '망설이던 거 하나쯤은 해 보는 해 되길' },
+    { word: '여유', text: '바빠도 숨 돌릴 틈은 꼭 챙기는 해 되길' },
+    { word: '통장', text: '통장이 조금씩 두둑해지는 한 해 되길' },
+    { word: '취향', text: '푹 빠질 만한 걸 하나 새로 만나길' },
+    { word: '우리', text: '우리끼리 모이는 날이 생각보다 자주 오길' },
   ];
   /* ======================================== */
 
@@ -369,12 +397,12 @@ svg{shape-rendering:crispEdges}
   const nameEl = $('name'), msgEl = $('msg'), countEl = $('count'), errEl = $('formError'), sendBtn = $('send');
   const codeForm = $('codeForm'), codeInput = $('codeInput'), codeBtn = $('codeBtn'), codeErr = $('codeError');
 
-  const state = { mode: 'code', queue: [], after: null, done: new Set(), letterReady: false, fortune: null, pets: 0, letter: null, code: null, replied: false };
+  const state = { mode: 'code', queue: [], after: null, done: new Set(), letterReady: false, blessing: null, pets: 0, letter: null, code: null, replied: false, envelopeOpened: false };
 
   const ACTIVITIES = [
     { key: 'bless', label: '복 받기' },
     { key: 'pet', label: '쓰다듬기' },
-    { key: 'wish', label: '소원 빌기' },
+    { key: 'wish', label: '덕담 듣기' },
     { key: 'run', label: '도망가기' },
   ];
   const remaining = () => ACTIVITIES.filter((a) => !state.done.has(a.key));
@@ -388,6 +416,7 @@ svg{shape-rendering:crispEdges}
     codeForm.hidden = mode !== 'code';
     dialog.hidden = !talking;
     letter.hidden = mode !== 'letter';
+    $('envelopeBox').hidden = mode !== 'envelope';
     form.hidden = mode !== 'reply';
     doneBox.hidden = mode !== 'done';
     endingBox.hidden = mode !== 'ending';
@@ -563,7 +592,7 @@ svg{shape-rendering:crispEdges}
     const items = [
       { key: 'bless', label: '복 받기', act: bless },
       { key: 'pet', label: '쓰다듬기', act: play },
-      { key: 'wish', label: '소원 빌기', act: wish },
+      { key: 'wish', label: '덕담 듣기', act: wish },
       { key: 'run', label: '도망가기', act: run },
     ];
     if (state.letterReady) items.push({ key: 'letter', label: '편지 열기', act: openLetter, wide: true });
@@ -677,14 +706,12 @@ svg{shape-rendering:crispEdges}
   sheepBtn.addEventListener('lostpointercapture', endRub);
 
   function wish() {
-    const first = !state.fortune;
-    if (first) state.fortune = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
-    const f = state.fortune;
-    say([
-      first ? '양이 눈 꼭 감고 소원 비는 중...' : '운세는 한 번만! 아까 나온 거 다시 보여줄게',
-      '2027 운세 나왔다!\n키워드는 [' + f.word + ']',
-      f.text,
-    ], () => complete('wish'));
+    const first = !state.blessing;
+    if (first) state.blessing = BLESSINGS[Math.floor(Math.random() * BLESSINGS.length)];
+    const b = state.blessing;
+    say(first
+      ? ['양이 목을 가다듬는다...', { text: '양의 새해 덕담!\n' + b.text, fx: hop }]
+      : ['덕담은 하나만! 아까 그거 다시 해 줄게', b.text], () => complete('wish'));
   }
 
   function run() {
@@ -692,6 +719,17 @@ svg{shape-rendering:crispEdges}
   }
 
   function openLetter() {
+    const mine = state.letter;
+    if (!state.envelopeOpened) {
+      setMode('envelope');
+      $('envTo').textContent = mine ? 'To. ' + mine.to_name : 'To. 친구에게';
+      $('envFrom').textContent = 'From. ' + FROM;
+      return;
+    }
+    showCard(false);
+  }
+
+  function showCard(animate) {
     setMode('letter');
     const mine = state.letter;
     const to = $('letterTo');
@@ -703,12 +741,12 @@ svg{shape-rendering:crispEdges}
     const psText = mine && mine.ps ? String(mine.ps) : '';
     ps.hidden = !psText;
     ps.textContent = psText ? 'P.S. ' + psText : '';
-    const kw = $('letterKeyword');
-    kw.hidden = !state.fortune;
-    kw.textContent = state.fortune ? '네 운세: ' + state.fortune.word : '';
     $('letterFrom').textContent = 'from. ' + FROM;
+    letter.classList.remove('rise');
+    if (animate) { void letter.getBoundingClientRect(); letter.classList.add('rise'); }
     letter.focus({ preventScroll: true });
   }
+  letter.addEventListener('animationend', () => letter.classList.remove('rise'));
 
   function openReply() {
     setMode('reply');
@@ -741,7 +779,7 @@ svg{shape-rendering:crispEdges}
         if (!db) throw new Error('supabase-js를 불러오지 못했어요.');
         const { error } = await db.from('replies').insert({
           name, message, stamp,
-          fortune: state.fortune ? state.fortune.word : null,
+          fortune: state.blessing ? state.blessing.word : null,
           letter_code: state.code,
         });
         if (error) throw error;
@@ -784,20 +822,6 @@ svg{shape-rendering:crispEdges}
     setMode('ending');
     const name = state.letter ? state.letter.to_name : '';
     $('endingText').textContent = (name ? vocative(name) + ', ' : '') + '끝까지 다 해 줘서 고마워!\n2027년에도 잘 부탁해';
-    const items = [
-      '복 받기',
-      '쓰다듬기',
-      '소원 빌기' + (state.fortune ? ' (' + state.fortune.word + ')' : ''),
-      '도망가기 (실패)',
-      '편지 읽기',
-      '답장 보내기',
-    ];
-    $('clearList').replaceChildren(...items.map((label) => {
-      const li = document.createElement('li');
-      li.appendChild($('checkTpl').content.firstElementChild.cloneNode(true));
-      li.appendChild(document.createTextNode(label));
-      return li;
-    }));
     $('endingDemo').hidden = CONFIGURED;
     $('endingFrom').textContent = 'from. ' + FROM;
     if (reduceMotion.matches) bounce();
@@ -810,6 +834,7 @@ svg{shape-rendering:crispEdges}
     state.letterReady = false;
     state.replied = false;
     state.pets = 0;
+    state.envelopeOpened = false;
     showTitle();
   }
 
@@ -825,6 +850,7 @@ svg{shape-rendering:crispEdges}
   $('toReply').addEventListener('click', openReply);
   $('backToMenu').addEventListener('click', openMenu);
   $('cancelReply').addEventListener('click', openLetter);
+  $('envelopeBtn').addEventListener('click', (e) => { e.stopPropagation(); state.envelopeOpened = true; showCard(true); });
   $('restart').addEventListener('click', (e) => { e.stopPropagation(); openMenu(); });
   $('goHome').addEventListener('click', goHome);
   msgEl.addEventListener('input', () => { countEl.textContent = String(Array.from(msgEl.value).length); });

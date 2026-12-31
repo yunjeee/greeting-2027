@@ -371,7 +371,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
       li.querySelector('.text').textContent = row.message;
       li.querySelector('.from-letter').textContent = letterLabel(row.letter_code);
       const kw = li.querySelector('.keyword');
-      if (row.fortune) { kw.hidden = false; kw.textContent = '운세: ' + row.fortune; }
+      if (row.fortune) { kw.hidden = false; kw.textContent = '덕담: ' + row.fortune; }
       const del = li.querySelector('.del');
       if (!db) { del.remove(); li.classList.add('example'); }
       else {
@@ -665,7 +665,7 @@ input[type="email"]:focus{border-image-source:var(--f-field-focus)}
       { id: 2, created_at: now, code: 'H4PZ8R', to_name: '지민', memo: '고등학교 지민', body: '우리 벌써 몇 년째냐. 2027년에도 자주 보자!' },
     ];
     replies = [
-      { id: 1, created_at: now, name: '지민', message: '답장이 오면 이렇게 카드로 쌓여요.', stamp: 'sheep', fortune: '행운', letter_code: '7KQ2MX' },
+      { id: 1, created_at: now, name: '지민', message: '답장이 오면 이렇게 카드로 쌓여요.', stamp: 'sheep', fortune: '꿀잠', letter_code: '7KQ2MX' },
       { id: 2, created_at: now, name: '지민', message: '이름이 같아도 어느 편지에 온 답장인지 보여요.', stamp: 'star', letter_code: 'H4PZ8R' },
     ];
     renderReplies();
